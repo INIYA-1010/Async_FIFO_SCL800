@@ -1,0 +1,9 @@
+2026-11-26 21:34:19 +0530: Starting running SCL C1D Klayout LVS runset on /labroot/OpenLane/async_fifo_scl800/9_gds_cdl/async_fifo_chip.gds with top cell async_fifo_chip
+2026-11-26 21:34:19 +0530: deep mode is enabled.
+2026-11-26 21:34:19 +0530: Netlist file: /labroot/OpenLane/async_fifo_scl800/9_gds_cdl/async_fifo_chip.cdl
+2026-11-26 21:34:19 +0530: Extracted netlist file: /labroot/OpenLane/async_fifo_scl800/10_physical_verification/async_fifo_chip_extracted.cir
+2026-11-26 21:34:19 +0530: Final report: /labroot/OpenLane/async_fifo_scl800/10_physical_verification/async_fifo_chip.lvsdb
+2026-11-26 21:34:25 +0530: LVS Total Run time 6.041904 seconds
+2026-11-26 21:34:27 +0530: ==========================================
+2026-11-26 21:34:27 +0530: INFO : Congratulations! Netlists match.
+2026-11-26 21:34:27 +0530: ==========================================

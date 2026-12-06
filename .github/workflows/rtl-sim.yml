@@ -1,0 +1,25 @@
+name: RTL Simulation CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  rtl-simulation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+
+      - name: Compile and run Async FIFO RTL testbench
+        run: |
+          iverilog -g2005 -Wall -o sim_rtl.vvp 1_rtl/async_fifo.v 2_tb/async_fifo_tb.v
+          vvp sim_rtl.vvp | tee rtl_sim_ci.log
+          grep -q "ALL TESTS PASSED SUCCESSFULLY!" rtl_sim_ci.log

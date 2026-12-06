@@ -1,0 +1,86 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Thu Nov 26 17:13:58 2026
+[*]
+[dumpfile] "/labroot/OpenLane/async_fifo_scl800/2_tb/async_fifo.vcd"
+[dumpfile_mtime] "Thu Nov 26 17:10:34 2026"
+[dumpfile_size] 35699
+[savefile] "/labroot/OpenLane/async_fifo_scl800/2_tb/async_fifo.gtkw"
+[timestart] 0
+[size] 1440 860
+[pos] -1 -1
+*-20.329618 -1 35000 57500 375000 415000 892500 952500 2490500 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[markername] AReset Released
+[markername] BT1 Start: Write 16
+[markername] CFIFO Full (wfull=1)
+[markername] DT2 Start: Read 16
+[markername] EFIFO Empty (rempty=1)
+[markername] FT3: Concurrent Async R/W
+[markername] GDone: 0 Errors
+[sst_width] 240
+[signals_width] 300
+[sst_expanded] 0
+[sst_vpaned_height] 157
+@200
+-=== 1. TEST PHASE & VERIFICATION STATUS ===
+@820
+[color] 5
+async_fifo_tb.tb_test_phase[159:0]
+@24
+[color] 4
+async_fifo_tb.fifo_fill_count[4:0]
+async_fifo_tb.actual_writes[31:0]
+async_fifo_tb.actual_reads[31:0]
+[color] 1
+async_fifo_tb.errors[31:0]
+@200
+-=== 2. WRITE CLOCK DOMAIN (wclk = 100 MHz) ===
+@28
+async_fifo_tb.wclk
+async_fifo_tb.wrst_n
+async_fifo_tb.winc
+[color] 4
+async_fifo_tb.wr_accepted
+@22
+[color] 3
+async_fifo_tb.wdata[7:0]
+@28
+[color] 1
+async_fifo_tb.wfull
+@200
+-=== 3. READ CLOCK DOMAIN (rclk = 66.7 MHz) ===
+@28
+async_fifo_tb.rclk
+async_fifo_tb.rrst_n
+async_fifo_tb.rinc
+[color] 4
+async_fifo_tb.rd_accepted
+[color] 2
+async_fifo_tb.rempty
+[color] 4
+async_fifo_tb.rdata_valid
+@22
+[color] 5
+async_fifo_tb.rdata_clean[7:0]
+async_fifo_tb.tb_expected_rdata[7:0]
+@28
+[color] 4
+async_fifo_tb.tb_rd_match
+@22
+async_fifo_tb.rdata[7:0]
+@200
+-=== 4. INTERNAL POINTERS & CDC SYNCHRONIZERS ===
+@24
+async_fifo_tb.uut.waddr[3:0]
+@28
+[color] 3
+async_fifo_tb.uut.wptr[4:0]
+async_fifo_tb.uut.rq2_wptr[4:0]
+@24
+async_fifo_tb.uut.raddr[3:0]
+@28
+[color] 5
+async_fifo_tb.uut.rptr[4:0]
+async_fifo_tb.uut.wq2_rptr[4:0]
+[pattern_trace] 1
+[pattern_trace] 0

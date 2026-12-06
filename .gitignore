@@ -1,0 +1,37 @@
+# ==============================================================================
+# Async FIFO (OS0064) — Public GitHub Repository Ignore Rules
+# Excludes SCL 0.8um CP8D NDA PDK files and large generated EDA outputs
+# ==============================================================================
+
+# Proprietary SCL PDK libraries, rules, and extracted netlists
+*.lib
+*.cdl
+*.cir
+*.lvsdb
+10_physical_verification/scl_*drc.txt
+
+# GDSII layouts (contain SCL standard cell & padframe geometries)
+*.gds
+
+# Large OpenROAD databases, DEF/SPEF/SDF, and gate netlists
+*.odb
+*.def
+*.spef
+*.sdf
+3_synthesis/*.v
+7_routing/*.v
+
+# Runtime logs and temp YAML
+logs/
+
+# Simulation binaries & VCD waveforms
+*.vvp
+*.vcd
+*.fst
+
+# OS / editor artifacts
+*.swp
+*~
+.DS_Store
+__pycache__/
+*.pyc

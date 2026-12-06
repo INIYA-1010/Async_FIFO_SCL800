@@ -1,0 +1,13 @@
+{
+    "DESIGN_NAME": "async_fifo", 
+    "DESIGN_TOP_CELL_NAME": "async_fifo", 
+    "DIE_AREA": "0 0 4000 4000",
+    "CORE_AREA": "500 500 3500 3500",
+    "CLOCK_PERIOD": 100,
+    "CLOCK_PORT": "wclk",
+    "CLOCK_NET": "wclk rclk",
+    "RUN_CTS": true,
+    "PL_TARGET_DENSITY": 0.30,
+    "FP_PIN_ORDER_CFG": "dir::pin_order.cfg",
+    "FP_PDN_SKIPTRIM": true
+}

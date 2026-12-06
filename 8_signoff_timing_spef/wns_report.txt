@@ -1,0 +1,2 @@
+wns max 0.00
+wns min 0.00
