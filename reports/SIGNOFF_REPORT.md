@@ -16,7 +16,7 @@
 |---|---|---|
 | **Full-Chip Die Area** | `3000.0 × 3000.0 µm` (`3 mm × 3 mm`, origin `(0, 0)`) | [`regenerate_chip_gds.py`](../9_gds_cdl/regenerate_chip_gds.py) |
 | **Core Die / Placement Area** | `2548.0 × 2572.0 µm` die (`503.1..2047.5` × `507.0..2028.0 µm` core) | [`floorplan_cp8d.tcl`](../config/floorplan_cp8d.tcl) |
-| **Synthesized Std Cells** | `590` cells (`168` FFs: `39 DFCL11`, `128 DFFL11`, `1 DFPR11`; `422` comb/buf) | [`yosys_script.tcl`](../config/yosys_script.tcl) |
+| **Synthesized Std Cells** | `905` cells (`0.17507 W` post-route power at `100/66.67 MHz`) | [`yosys_script.tcl`](../config/yosys_script.tcl) |
 | **Stage 6 DRT Violations** | `0` | [`drc.rpt`](../7_routing/drc.rpt) |
 
 ---
@@ -27,9 +27,9 @@ Asynchronous clock groups (`WCLK` and `RCLK`), propagated CTS clocks, uncertaint
 
 | Clock Domain | Target Period / Freq | Setup Slack | Hold Slack | Status | Source |
 |---|---|---|---|---|---|
-| **`WCLK`** | `24.50 ns` (`40.82 MHz`) | **`+8.33 ns`** | **`+2.50 ns`** | **MET** | [`setup_timing_report.txt`](../8_signoff_timing_spef/setup_timing_report.txt), [`hold_timing_report.txt`](../8_signoff_timing_spef/hold_timing_report.txt) |
-| **`RCLK`** | `33.25 ns` (`30.08 MHz`) | **`+18.10 ns`** | **`+2.56 ns`** | **MET** | [`setup_timing_report.txt`](../8_signoff_timing_spef/setup_timing_report.txt), [`hold_timing_report.txt`](../8_signoff_timing_spef/hold_timing_report.txt) |
-| **Global WNS / TNS** | — | **`0.00 ns`** | **`0.00 ns`** | **CLEAN** | [`wns_report.txt`](../8_signoff_timing_spef/wns_report.txt), [`tns_report.txt`](../8_signoff_timing_spef/tns_report.txt) |
+| **`WCLK`** | `10.00 ns` (`100.00 MHz`) | **`+0.0016 ns`** | **`0.0000 ns` WNS** | **MET** | [`setup_wclk_report.txt`](../8_signoff_timing_spef/setup_wclk_report.txt), [`hold_timing_report.txt`](../8_signoff_timing_spef/hold_timing_report.txt) |
+| **`RCLK`** | `15.00 ns` (`66.67 MHz`) | **`+0.0171 ns`** | **`+0.8357 ns`** | **MET** | [`setup_rclk_report.txt`](../8_signoff_timing_spef/setup_rclk_report.txt), [`hold_timing_report.txt`](../8_signoff_timing_spef/hold_timing_report.txt) |
+| **Global WNS / TNS** | — | **`0.0000 ns`** | **`0.0000 ns`** | **CLEAN** | [`wns_report.txt`](../8_signoff_timing_spef/wns_report.txt), [`tns_report.txt`](../8_signoff_timing_spef/tns_report.txt) |
 
 ---
 

@@ -23,7 +23,7 @@ Pico-scale **Gray codes** change **strictly 1 bit per increment**, guaranteeing 
 - **2-Stage Flip-Flop Synchronizers (`sync_2ff`)**:
   - `sync_w2r_inst`: Synchronizes 5-bit Gray write pointer `wptr[4:0]` into `rclk` domain (`rq2_wptr`).
   - `sync_r2w_inst`: Synchronizes 5-bit Gray read pointer `rptr[4:0]` into `wclk` domain (`wq2_rptr`).
-- **Dual-Clock Independence**: `set_clock_groups -asynchronous` separates `WCLK` (`24.50 ns` / `40.82 MHz`) and `RCLK` (`33.25 ns` / `30.08 MHz`) during Static Timing Analysis.
+- **Dual-Clock Independence**: `set_clock_groups -asynchronous` separates `WCLK` (`10.00 ns` / `100.00 MHz`) and `RCLK` (`15.00 ns` / `66.67 MHz`) during Static Timing Analysis.
 
 ---
 
@@ -53,12 +53,12 @@ Because `rq2_wptr` and `wq2_rptr` pass through 2-stage synchronizers:
 
 | Stage | Theoretical Purpose | Measured Result |
 |---|---|---|
-| **Logic Synthesis (`Yosys`)** | Map storage array, Gray counters & 2-FF syncs to SCL cells | **`590` cells** (`168` FFs: `39` `DFCL11`, `128` `DFFL11`, `1` `DFPR11`; `422` logic/buffer cells) |
-| **Floorplan & PDN (`OpenROAD`)** | Core sizing & 2-metal power grid with track channels | `2548 × 2572 µm` core die (`1544.4 × 1521.0 µm` logic area) centered in `3000 × 3000 µm` `frame3mmx3mm` |
+| **Logic Synthesis (`Yosys`)** | Map storage array, Gray counters & 2-FF syncs to SCL cells | **`905` cells** (`0.17507 W` post-route power at `100.00 / 66.67 MHz`) |
+| **Floorplan & PDN (`OpenROAD`)** | Core sizing & 2-metal power grid with track channels | `2548 × 2572 µm` core die centered in `3000 × 3000 µm` `frame3mmx3mm` |
 | **Detailed Routing (`OpenROAD`)** | `metal1` / `metal2` routing closure | **`0` detailed-route DRC violations** |
-| **Signoff STA (`OpenRCX` + `OpenSTA`)** | Propagated dual-clock setup/hold checks on extracted SPEF | `WCLK` (`24.50 ns`): **`+8.33 ns`** setup / **`+2.50 ns`** hold; `RCLK` (`33.25 ns`): **`+18.10 ns`** setup / **`+2.56 ns`** hold (`WNS/TNS = 0.00 ns`) |
+| **Signoff STA (`OpenRCX` + `OpenSTA`)** | Propagated dual-clock setup/hold checks on extracted SPEF | `WCLK` (`10.00 ns`): **`+0.0016 ns`** setup; `RCLK` (`15.00 ns`): **`+0.0171 ns`** setup (`WNS/TNS = 0.0000 ns`) |
 | **Physical Verification (`KLayout`)** | Foundry DRC + Deep-mode LVS on core & full chip | **`0` DRC violations**; **`Congratulations! Netlists match.`** on both core and `async_fifo_chip` |
-| **Functional Simulation (`Icarus Verilog`)** | Full/empty boundary & asynchronous concurrent R/W bursts | **`48/48` writes & reads verified, `0` errors** |
+| **Functional Simulation (`Icarus Verilog`)** | Full/empty boundary, stress & SDF post-layout sim | **RTL + Stress + Post-Layout SDF (`10/15 ns`) PASSED (`0` errors)** |
 
 ---
 
