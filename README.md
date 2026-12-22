@@ -4,8 +4,8 @@
 ![Process](https://img.shields.io/badge/Process-SCL%200.8%C2%B5m%20CP8D%20(5V)-blue)
 ![Silicon ID](https://img.shields.io/badge/Silicon%20ID-OS0064-informational)
 ![Package](https://img.shields.io/badge/Die-3mm%20%C3%97%203mm%20frame3mmx3mm%20COB-lightgrey)
-![WCLK](https://img.shields.io/badge/WCLK%20Signoff-40.82%20MHz%20(%2B8.33ns)-brightgreen)
-![RCLK](https://img.shields.io/badge/RCLK%20Signoff-30.08%20MHz%20(%2B18.10ns)-brightgreen)
+![WCLK](https://img.shields.io/badge/WCLK%20Signoff-100.00%20MHz%20(10.00ns)-brightgreen)
+![RCLK](https://img.shields.io/badge/RCLK%20Signoff-66.67%20MHz%20(15.00ns)-brightgreen)
 ![DRC](https://img.shields.io/badge/KLayout%20DRC-0%20Violations-brightgreen)
 ![LVS](https://img.shields.io/badge/KLayout%20LVS-Clean%20Match-brightgreen)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -16,7 +16,7 @@ Every stage — from behavioral RTL and CDC verification through synthesis, floo
 
 > **PDK & NDA Notice**: Proprietary SCL `0.8 µm` PDK files (`.lib`, `.cdl`, `.gds`, DRC rule decks, extracted SPICE/LVS databases) and large simulation binaries/waveforms (`.vcd`, `.vvp`) are excluded via [`.gitignore`](.gitignore) per SCL NDA terms. All original Verilog RTL, testbenches, flow scripts, SDC constraints, layout visuals, and signoff reports are open-source under the [MIT License](LICENSE).
 
-**Quick Links**: [Reports Hub](reports/README.md) · [Theory Report](reports/TECHNICAL_REPORT.md) · [Signoff Report](reports/SIGNOFF_REPORT.md) · [CDC Architecture](#cdc-architecture) · [Interface & Logic](#module-interface--gray-code-logic) · [Waveform & Silicon Gallery](#rtl-waveform--silicon-gallery) · [Signoff Metrics](#verification--tape-out-signoff-metrics) · [Chip Pinout](#24-signal-chip-pinout-frame3mmx3mm) · [Run Simulation (No PDK)](#try-it-yourself-rtl-simulation-no-pdk-required)
+**Quick Links**: [Optimization Report](FINAL_OPTIMIZATION_REPORT.md) · [PPA Report](PPA_REPORT.md) · [DRC Report](10_physical_verification/DRC_REPORT.md) · [Full Docs](PROJECT_DOCUMENTATION.md) · [CDC Architecture](#cdc-architecture) · [Interface & Logic](#module-interface--gray-code-logic) · [Waveform & Silicon Gallery](#rtl-waveform--silicon-gallery) · [Signoff Metrics](#verification--tape-out-signoff-metrics) · [Chip Pinout](#24-signal-chip-pinout-frame3mmx3mm) · [Run Simulation (No PDK)](#try-it-yourself-rtl-simulation-no-pdk-required)
 
 ---
 
@@ -40,7 +40,7 @@ flowchart LR
 
 ### Key Design Highlights
 - **Metastability-Safe Gray-Code CDC**: Multi-bit `5-bit` pointers change strictly 1 bit per step and cross domains via dedicated 2-stage flip-flop synchronizers (`sync_w2r_inst`, `sync_r2w_inst`).
-- **True Asynchronous Dual Clocks**: Write (`WCLK`: `24.50 ns` / `40.82 MHz`) and Read (`RCLK`: `33.25 ns` / `30.08 MHz`) domains run independently (`set_clock_groups -asynchronous`) with balanced CTS trees.
+- **True Asynchronous Dual Clocks**: Write (`WCLK`: `10.00 ns` / `100.00 MHz`) and Read (`RCLK`: `15.00 ns` / `66.67 MHz`) domains run independently (`set_clock_groups -asynchronous`) with balanced CTS trees.
 - **Overflow & Underflow Guards**: Internal write gating (`wclken = winc & ~wfull`) and read pointer gating (`rinc & ~rempty`) protect data integrity during boundary stalls.
 - **Full-Chip Padframe Integration (`OS0064`)**: `2548 × 2572 µm` routed core macro centered inside SCL's `3000 × 3000 µm` `frame3mmx3mm` die with `0.005 µm`-snapped planar cavity routing and VDD/GROUND straps.
 
@@ -53,12 +53,12 @@ flowchart LR
 ### External Ports
 | Signal | Width | Domain | Direction | Description |
 |---|---|---|---|---|
-| `wclk` | `1` | Write | Input | Write clock (`24.50 ns` / `40.82 MHz` signoff) |
+| `wclk` | `1` | Write | Input | Write clock (`10.00 ns` / `100.00 MHz` signoff) |
 | `wrst_n` | `1` | Write | Input | Active-low asynchronous write reset |
 | `winc` | `1` | Write | Input | Write enable request (ignored when `wfull == 1`) |
 | `wdata` | `8` | Write | Input | Input data byte written on `posedge wclk` |
 | `wfull` | `1` | Write | Output | Asserted high when FIFO reaches `16` entries (`0` on reset) |
-| `rclk` | `1` | Read | Input | Read clock (`33.25 ns` / `30.08 MHz` signoff) |
+| `rclk` | `1` | Read | Input | Read clock (`15.00 ns` / `66.67 MHz` signoff) |
 | `rrst_n` | `1` | Read | Input | Active-low asynchronous read reset |
 | `rinc` | `1` | Read | Input | Read advance request (ignored when `rempty == 1`) |
 | `rdata` | `8` | Read | Output | Output data byte indexed by `raddr[3:0]` |
@@ -90,7 +90,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    S1["1. Yosys\n590 Std Cells"] --> S2["2-3. OpenROAD\nFloorplan & PDN"]
+    S1["1. Yosys\n905 Std Cells"] --> S2["2-3. OpenROAD\nFloorplan & PDN"]
     S2 --> S3["4-6. OpenROAD\nPlace, Dual-CTS & Route"]
     S3 --> S4["7-8. OpenRCX & STA\nSPEF + SDF Signoff"]
     S4 --> S5["9-11. KLayout\nGDS + frame3mmx3mm"]
@@ -101,19 +101,19 @@ flowchart LR
 
 ## Verification & Tape-Out Signoff Metrics
 
-Full breakdown available in [`reports/SIGNOFF_REPORT.md`](reports/SIGNOFF_REPORT.md) and the [`reports/`](reports/README.md) hub.
+Full breakdown available in [`FINAL_OPTIMIZATION_REPORT.md`](FINAL_OPTIMIZATION_REPORT.md), [`PPA_REPORT.md`](PPA_REPORT.md), and [`10_physical_verification/DRC_REPORT.md`](10_physical_verification/DRC_REPORT.md).
 
 | Stage / Check | Tool | Verified Signoff Result |
 |---|---|---|
-| **RTL Simulation** | Icarus Verilog `11.0` | **`48/48` writes & reads verified, `0` errors (`ALL TESTS PASSED!`)** |
-| **Logic Synthesis** | Yosys `0.9` | **`590` `core_cp8d` cells** (`168` FFs: `39 DFCL11`, `128 DFFL11`, `1 DFPR11`; `422` logic/buf) |
+| **RTL & SDF Sim** | Icarus Verilog `11.0` | **RTL + Stress + Post-Layout SDF (`10/15 ns`) PASSED (`0` errors)** |
+| **Logic Synthesis** | Yosys `0.9` | **`905` `core_cp8d` cells** (`0.17507 W` post-route power at `100/66.67 MHz`) |
 | **Floorplan & Routing** | OpenROAD | Core die `2548 × 2572 µm` inside `3 × 3 mm` `frame3mmx3mm`; **`0` detailed-route DRC errors** |
-| **Setup Timing (SPEF)** | OpenSTA + OpenRCX | `WCLK` (`24.50 ns` / `40.82 MHz`): **`+8.33 ns` MET** · `RCLK` (`33.25 ns` / `30.08 MHz`): **`+18.10 ns` MET** |
-| **Hold Timing (SPEF)** | OpenSTA + OpenRCX | `WCLK`: **`+2.50 ns` MET** · `RCLK`: **`+2.56 ns` MET** · `WNS = 0.00 ns`, `TNS = 0.00 ns` |
-| **Physical DRC** | KLayout `0.30.5` | **`0` violations** on both core (`async_fifo`) & full chip (`async_fifo_chip`) |
+| **Setup Timing (SPEF)** | OpenSTA + OpenRCX | `WCLK` (`10.00 ns` / `100.00 MHz`): **`+0.0016 ns` MET** · `RCLK` (`15.00 ns` / `66.67 MHz`): **`+0.0171 ns` MET** |
+| **Hold Timing (SPEF)** | OpenSTA + OpenRCX | `WNS = 0.0000 ns`, `TNS = 0.0000 ns`, **`0` max_cap / max_slew / max_fanout violations** |
+| **Physical DRC** | KLayout `0.30.5` | **`0` violations (`71/71` rules)** on both core (`async_fifo`) & full chip (`async_fifo_chip`) |
 | **Physical LVS** | KLayout `0.30.5` | **`Congratulations! Netlists match.`** on both core & full chip (`0` mismatches) |
 
-> **Clock Note**: Behavioral zero-delay RTL simulation ([`async_fifo_tb.v`](2_tb/async_fifo_tb.v)) exercises `wclk = 100 MHz` (`10 ns`) and `rclk = 66.67 MHz` (`15 ns`) for fast asynchronous edge collision testing, while post-route silicon STA ([`async_fifo.sdc`](config/async_fifo.sdc)) is signed off with real `0.8 µm` SPEF RC delays at **`40.82 MHz` (`WCLK`)** and **`30.08 MHz` (`RCLK`)**.
+> **Signoff Note**: Both behavioral RTL and post-route SPEF/SDF timing closure are verified at **`100.00 MHz` (`10.00 ns` `WCLK`)** and **`66.67 MHz` (`15.00 ns` `RCLK`)** with zero setup, hold, DRV, DRC, or LVS violations.
 
 ---
 
