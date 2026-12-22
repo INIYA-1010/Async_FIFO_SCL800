@@ -1,0 +1,18 @@
+max slew
+
+Pin                                      Limit      Slew     Slack
+------------------------------------------------------------------
+opt_drv_60_s1_0/IN1                     1.5000    0.7616    0.7384 (MET)
+
+max fanout
+
+Pin                                   Limit Fanout  Slack
+---------------------------------------------------------
+rptr_empty_inst/_124_/OUT1                4      4      0 (MET)
+
+max capacitance
+
+Pin                                      Limit       Cap     Slack
+------------------------------------------------------------------
+wptr_full_inst/_225_/Q                  0.1458    0.1439    0.0019 (MET)
+

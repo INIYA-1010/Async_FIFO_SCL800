@@ -1,2 +1,2 @@
-tns max 0.00
-tns min 0.00
+tns max 0.0000
+tns min 0.0000

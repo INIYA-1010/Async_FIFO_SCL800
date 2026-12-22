@@ -1,0 +1,53 @@
+=== CLOCK TREE INTEGRITY AUDIT ===
+WCLK FF sinks: 187, non-INVR loads: []
+  Odd-inversion (wrong-edge) WCLK FFs: []
+  Sync/Wptr/Mem domain check: unexpected WCLK instances = []
+  Wrong domain on WCLK: []
+RCLK FF sinks: 47, non-INVR loads: []
+  Odd-inversion (wrong-edge) RCLK FFs: []
+  Wrong domain on RCLK: []
+
+=== RESET TREE INTEGRITY AUDIT ===
+wrst_n DF sinks: 59, non-DF: []
+  wrst_n unexpected polarity (inv!=0): []
+  wrst_n unexpected domains: []
+rrst_n DF sinks: 47, non-DF: []
+  rrst_n unexpected polarity (inv!=0): []
+  rrst_n unexpected domains: []
+
+=== 2-FF SYNCHRONIZER TOPOLOGY AUDIT ===
+sync_r2w_inst: 10 DF FFs
+  sync_r2w_inst/_10_ (DFCL11): D=opt_drv_83_s2n_0 Q=sync_r2w_inst/stage1[0] C=clknet_dup_wclk_3 CLN=None
+  sync_r2w_inst/_11_ (DFCL11): D=opt_drv_80_s2n_0 Q=sync_r2w_inst/stage1[1] C=clknet_dup_wclk_3 CLN=None
+  sync_r2w_inst/_12_ (DFCL11): D=opt_drv_98_s2n_0 Q=sync_r2w_inst/stage1[2] C=clknet_dup_wclk_3 CLN=None
+  sync_r2w_inst/_13_ (DFCL11): D=opt_drv_81_s2n_0 Q=sync_r2w_inst/stage1[3] C=clknet_4_2_0_wclk CLN=None
+  sync_r2w_inst/_14_ (DFCL11): D=opt_drv_95_s2n_0 Q=sync_r2w_inst/stage1[4] C=clknet_4_2_0_wclk CLN=None
+  sync_r2w_inst/_15_ (DFCL11): D=sync_r2w_inst/stage1[0] Q=wq2_rptr[0] C=clknet_dup_wclk_2 CLN=None
+  sync_r2w_inst/_16_ (DFCL11): D=sync_r2w_inst/stage1[1] Q=wq2_rptr[1] C=clknet_dup_wclk_2 CLN=None
+  sync_r2w_inst/_17_ (DFCL11): D=sync_r2w_inst/stage1[2] Q=wq2_rptr[2] C=clknet_dup_wclk_2 CLN=None
+  sync_r2w_inst/_18_ (DFCL11): D=sync_r2w_inst/stage1[3] Q=wq2_rptr[3] C=clknet_dup_wclk_2 CLN=None
+  sync_r2w_inst/_19_ (DFCL11): D=sync_r2w_inst/stage1[4] Q=wq2_rptr[4] C=clknet_dup_wclk_2 CLN=None
+sync_w2r_inst: 10 DF FFs
+  sync_w2r_inst/_10_ (DFCL11): D=opt_drv_101_s2n_0 Q=sync_w2r_inst/stage1[0] C=clknet_dup_rclk_17 CLN=None
+  sync_w2r_inst/_11_ (DFCL11): D=opt_drv_94_s2n_0 Q=sync_w2r_inst/stage1[1] C=clknet_dup_rclk_17 CLN=None
+  sync_w2r_inst/_12_ (DFCL11): D=opt_drv_87_s2n_1 Q=sync_w2r_inst/stage1[2] C=clknet_dup_rclk_17 CLN=None
+  sync_w2r_inst/_13_ (DFCL11): D=drvfix_n_86_b_0 Q=sync_w2r_inst/stage1[3] C=clknet_2_0__leaf_rclk CLN=None
+  sync_w2r_inst/_14_ (DFCL11): D=drvfix_n_88_b_1 Q=sync_w2r_inst/stage1[4] C=clknet_2_0__leaf_rclk CLN=None
+  sync_w2r_inst/_15_ (DFCL11): D=sync_w2r_inst/stage1[0] Q=rq2_wptr[0] C=clknet_2_2__leaf_rclk CLN=None
+  sync_w2r_inst/_16_ (DFCL11): D=sync_w2r_inst/stage1[1] Q=rq2_wptr[1] C=clknet_dup_rclk_17 CLN=None
+  sync_w2r_inst/_17_ (DFCL11): D=sync_w2r_inst/stage1[2] Q=rq2_wptr[2] C=clknet_dup_rclk_17 CLN=None
+  sync_w2r_inst/_18_ (DFCL11): D=sync_w2r_inst/stage1[3] Q=rq2_wptr[3] C=clknet_2_0__leaf_rclk CLN=None
+  sync_w2r_inst/_19_ (DFCL11): D=sync_w2r_inst/stage1[4] Q=rq2_wptr[4] C=clknet_2_0__leaf_rclk CLN=None
+
+=== CDC GRAY-POINTER UNCONSTRAINED FLIGHT DELAYS (10 paths) ===
+  wptr_full_inst/_252_ -> sync_w2r_inst/_13_: data_arrival=6.9044 ns
+  wptr_full_inst/_253_ -> sync_w2r_inst/_14_: data_arrival=6.8624 ns
+  wptr_full_inst/_251_ -> sync_w2r_inst/_12_: data_arrival=6.7670 ns
+  wptr_full_inst/_250_ -> sync_w2r_inst/_11_: data_arrival=6.6142 ns
+  wptr_full_inst/_249_ -> sync_w2r_inst/_10_: data_arrival=6.5334 ns
+  rptr_empty_inst/_176_ -> sync_r2w_inst/_11_: data_arrival=6.0210 ns
+  rptr_empty_inst/_175_ -> sync_r2w_inst/_10_: data_arrival=6.0196 ns
+  rptr_empty_inst/_178_ -> sync_r2w_inst/_13_: data_arrival=6.0189 ns
+  rptr_empty_inst/_177_ -> sync_r2w_inst/_12_: data_arrival=5.9671 ns
+  rptr_empty_inst/_179_ -> sync_r2w_inst/_14_: data_arrival=5.9498 ns
+MAX CDC FLIGHT ARRIVAL = 6.9044 ns (vs 10.0000 ns WCLK period)

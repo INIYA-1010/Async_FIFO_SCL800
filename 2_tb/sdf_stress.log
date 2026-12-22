@@ -1,0 +1,2 @@
+WARNING: /labroot/OpenLane/Asyn_FIFO/2_tb/tb_sdf_stress.v:33: $sdf_annotate currently only uses the first two argument.
+SDF_STRESS_PASS: wr_postrst=1 rd_postrst=1 errors=0

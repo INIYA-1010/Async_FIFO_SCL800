@@ -1,0 +1,68 @@
+WARNING: /labroot/OpenLane/Asyn_FIFO/2_tb/tb_async_fifo_postlay.v:46: $sdf_annotate currently only uses the first two argument.
+==================================================
+ Starting SDF-Annotated FIFO Functional Verification
+==================================================
+
+--- Test 1: Writing until FIFO is full (Depth = 16) ---
+[PASS] FIFO full condition asserted successfully.
+
+--- Test 2: Reading until FIFO is empty ---
+[PASS] Read data 0xa0 verified correctly.
+[PASS] Read data 0xa1 verified correctly.
+[PASS] Read data 0xa2 verified correctly.
+[PASS] Read data 0xa3 verified correctly.
+[PASS] Read data 0xa4 verified correctly.
+[PASS] Read data 0xa5 verified correctly.
+[PASS] Read data 0xa6 verified correctly.
+[PASS] Read data 0xa7 verified correctly.
+[PASS] Read data 0xa8 verified correctly.
+[PASS] Read data 0xa9 verified correctly.
+[PASS] Read data 0xaa verified correctly.
+[PASS] Read data 0xab verified correctly.
+[PASS] Read data 0xac verified correctly.
+[PASS] Read data 0xad verified correctly.
+[PASS] Read data 0xae verified correctly.
+[PASS] Read data 0xaf verified correctly.
+[PASS] FIFO empty condition asserted successfully.
+
+--- Test 3: Concurrent Asynchronous Write and Read ---
+[PASS] Read data 0x10 verified correctly.
+[PASS] Read data 0x11 verified correctly.
+[PASS] Read data 0x12 verified correctly.
+[PASS] Read data 0x13 verified correctly.
+[PASS] Read data 0x14 verified correctly.
+[PASS] Read data 0x15 verified correctly.
+[PASS] Read data 0x16 verified correctly.
+[PASS] Read data 0x17 verified correctly.
+[PASS] Read data 0x18 verified correctly.
+[PASS] Read data 0x19 verified correctly.
+[PASS] Read data 0x1a verified correctly.
+[PASS] Read data 0x1b verified correctly.
+[PASS] Read data 0x1c verified correctly.
+[PASS] Read data 0x1d verified correctly.
+[PASS] Read data 0x1e verified correctly.
+[PASS] Read data 0x1f verified correctly.
+[PASS] Read data 0x20 verified correctly.
+[PASS] Read data 0x21 verified correctly.
+[PASS] Read data 0x22 verified correctly.
+[PASS] Read data 0x23 verified correctly.
+[PASS] Read data 0x24 verified correctly.
+[PASS] Read data 0x25 verified correctly.
+[PASS] Read data 0x26 verified correctly.
+[PASS] Read data 0x27 verified correctly.
+[PASS] Read data 0x28 verified correctly.
+[PASS] Read data 0x29 verified correctly.
+[PASS] Read data 0x2a verified correctly.
+[PASS] Read data 0x2b verified correctly.
+[PASS] Read data 0x2c verified correctly.
+[PASS] Read data 0x2d verified correctly.
+[PASS] Read data 0x2e verified correctly.
+[PASS] Read data 0x2f verified correctly.
+
+==================================================
+ Verification Summary:
+   Total Writes : 48
+   Total Reads  : 48
+   Total Errors : 0
+ *** ALL TESTS PASSED SUCCESSFULLY! ***
+==================================================

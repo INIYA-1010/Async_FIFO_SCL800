@@ -42,6 +42,10 @@ module async_fifo_tb;
         .rempty (rempty)
     );
 
+    initial begin
+        $sdf_annotate("/labroot/OpenLane/Asyn_FIFO/8_signoff_timing_spef/async_fifo_rt.sdf", uut, , , "TYPICAL");
+    end
+
     // Clock Generation
     // wclk: 100 MHz (5ns high, 5ns low)
     initial wclk = 0;
@@ -93,7 +97,7 @@ module async_fifo_tb;
 
     initial begin
         $display("==================================================");
-        $display(" Starting Asynchronous FIFO Functional Verification");
+        $display(" Starting SDF-Annotated FIFO Functional Verification");
         $display("==================================================");
 
         // Initialize signals

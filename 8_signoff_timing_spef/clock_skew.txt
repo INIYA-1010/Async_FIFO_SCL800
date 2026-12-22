@@ -1,0 +1,32 @@
+Clock RCLK
+ 1.6131 source latency sync_w2r_inst/_15_/C ^
+-1.4635 target latency rptr_empty_inst/_164_/C ^
+ 0.2000 clock uncertainty
+ 0.0000 CRPR
+--------------
+ 0.3496 setup skew
+
+Clock WCLK
+ 2.3106 source latency wptr_full_inst/_215_/C ^
+-2.0778 target latency wptr_full_inst/_246_/C ^
+ 0.2000 clock uncertainty
+ 0.0000 CRPR
+--------------
+ 0.4328 setup skew
+
+Clock RCLK
+ 1.4635 source latency rptr_empty_inst/_164_/C ^
+-1.6150 target latency rptr_empty_inst/_194_/C ^
+-0.3000 clock uncertainty
+ 0.0000 CRPR
+--------------
+-0.4515 hold skew
+
+Clock WCLK
+ 2.0783 source latency wptr_full_inst/_240_/C ^
+-2.3819 target latency fifo_mem_inst/_1007_/C ^
+-0.3000 clock uncertainty
+ 0.0000 CRPR
+--------------
+-0.6036 hold skew
+

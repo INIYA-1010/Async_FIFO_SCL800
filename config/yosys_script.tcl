@@ -1,29 +1,32 @@
 # =============================================================================
-# Yosys Synthesis Script — SCL 0.8um CMOS (cp8d_core_typ)
-# Input  : 1_rtl/async_fifo.v
-# Output : 3_synthesis/async_fifo_sys.v   ← directly into existing folder
+# Optimized Yosys Synthesis Script — SCL 0.8um CMOS (cp8d_core_typ)
+# Timing-driven ABC mapping (-D 5500 ps) for WCLK = 10 ns, RCLK = 15 ns
+# Runs opt passes individually without opt_merge so RTL bank-replica FFs survive.
 # =============================================================================
 
-set lib_file "$::env(DESIGN_DIR)/config/cp8d_core_typ.lib"
-if { ![file exists $lib_file] } {
-    set lib_file "$::env(PDK_ROOT)/$::env(PDK)/libs.ref/digital_cp8d/lib/cp8d_core_typ.lib"
-}
+set lib_file "/labroot/OpenLane/Asyn_FIFO/config/cp8d_core_typ.lib"
+set opt_dir  "/labroot/OpenLane/Asyn_FIFO"
 
 yosys read_liberty -lib $lib_file
-yosys read_verilog  $::env(DESIGN_DIR)/1_rtl/$::env(DESIGN_NAME).v
-yosys hierarchy -top $::env(DESIGN_TOP_CELL_NAME)
-yosys opt; yosys proc; yosys fsm; yosys opt; yosys memory; yosys opt
-yosys techmap; yosys opt;
+yosys read_verilog  "$opt_dir/1_rtl/async_fifo.v"
+yosys hierarchy -top async_fifo
+yosys proc
+yosys opt_expr; yosys opt_muxtree; yosys opt_reduce; yosys opt_rmdff; yosys opt_clean
+yosys fsm
+yosys opt_expr; yosys opt_muxtree; yosys opt_reduce; yosys opt_rmdff; yosys opt_clean
+yosys memory
+yosys opt_expr; yosys opt_muxtree; yosys opt_reduce; yosys opt_rmdff; yosys opt_clean
+yosys techmap
+yosys opt_expr; yosys opt_muxtree; yosys opt_reduce; yosys opt_rmdff; yosys opt_clean
 yosys dfflibmap -liberty $lib_file
-yosys abc -liberty $lib_file
-yosys opt; yosys clean;
+yosys abc -D 5500 -liberty $lib_file
+yosys opt_expr; yosys opt_clean
 
 # Tie-cell insertion
 yosys setundef -zero
 yosys hilomap -hicell VDDCON TIEHI -locell VSSCON TIELO
 yosys opt_clean
 
-# Write directly into 3_synthesis/
-yosys write_verilog $::env(DESIGN_DIR)/3_synthesis/$::env(DESIGN_NAME)_sys.v
-
-puts "\[STAGE 1 DONE\]: Synthesis netlist → 3_synthesis/$::env(DESIGN_NAME)_sys.v"
+yosys stat -liberty $lib_file
+yosys write_verilog "$opt_dir/3_synthesis/async_fifo_sys.v"
+puts "\[STAGE 1 DONE\]: Optimized synthesis -> $opt_dir/3_synthesis/async_fifo_sys.v"

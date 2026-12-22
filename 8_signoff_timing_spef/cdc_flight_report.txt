@@ -1,0 +1,180 @@
+Startpoint: wptr_full_inst/_252_
+            (rising edge-triggered flip-flop clocked by WCLK)
+Endpoint: sync_w2r_inst/_13_ (rising edge-triggered flip-flop)
+Path Group: unconstrained
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    2.2385 ^ wptr_full_inst/_252_/C (DFCL11)
+   3.8019    6.0404 ^ wptr_full_inst/_252_/Q (DFCL11)
+   0.4987    6.5390 v drvfix_86_a/OUT1 (INVR04)
+   0.3641    6.9031 ^ drvfix_86_b_0/OUT1 (INVR05)
+   0.0013    6.9044 ^ sync_w2r_inst/_13_/D (DFCL11)
+             6.9044   data arrival time
+-------------------------------------------------------------
+(Path is unconstrained)
+
+
+Startpoint: wptr_full_inst/_253_
+            (rising edge-triggered flip-flop clocked by WCLK)
+Endpoint: sync_w2r_inst/_14_ (rising edge-triggered flip-flop)
+Path Group: unconstrained
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    2.2718 ^ wptr_full_inst/_253_/C (DFCL11)
+   3.8150    6.0868 ^ wptr_full_inst/_253_/Q (DFCL11)
+   0.4975    6.5844 v drvfix_88_a/OUT1 (INVR04)
+   0.2777    6.8621 ^ drvfix_88_b_1/OUT1 (INVR05)
+   0.0003    6.8624 ^ sync_w2r_inst/_14_/D (DFCL11)
+             6.8624   data arrival time
+-------------------------------------------------------------
+(Path is unconstrained)
+
+
+Startpoint: wptr_full_inst/_251_
+            (rising edge-triggered flip-flop clocked by WCLK)
+Endpoint: sync_w2r_inst/_12_ (rising edge-triggered flip-flop)
+Path Group: unconstrained
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    2.2708 ^ wptr_full_inst/_251_/C (DFCL11)
+   3.6588    5.9295 ^ wptr_full_inst/_251_/Q (DFCL11)
+   0.4691    6.3987 v opt_drv_87_s1_0/OUT1 (INVR04)
+   0.3679    6.7666 ^ opt_drv_87_s2_1/OUT1 (INVR05)
+   0.0004    6.7670 ^ sync_w2r_inst/_12_/D (DFCL11)
+             6.7670   data arrival time
+-------------------------------------------------------------
+(Path is unconstrained)
+
+
+Startpoint: wptr_full_inst/_250_
+            (rising edge-triggered flip-flop clocked by WCLK)
+Endpoint: sync_w2r_inst/_11_ (rising edge-triggered flip-flop)
+Path Group: unconstrained
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    2.2171 ^ wptr_full_inst/_250_/C (DFCL11)
+   3.6201    5.8372 ^ wptr_full_inst/_250_/Q (DFCL11)
+   0.3578    6.1950 v opt_drv_94_s1_0/OUT1 (INVR03)
+   0.4189    6.6139 ^ opt_drv_94_s2_0/OUT1 (INVR05)
+   0.0004    6.6142 ^ sync_w2r_inst/_11_/D (DFCL11)
+             6.6142   data arrival time
+-------------------------------------------------------------
+(Path is unconstrained)
+
+
+Startpoint: wptr_full_inst/_249_
+            (rising edge-triggered flip-flop clocked by WCLK)
+Endpoint: sync_w2r_inst/_10_ (rising edge-triggered flip-flop)
+Path Group: unconstrained
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    2.1538 ^ wptr_full_inst/_249_/C (DFCL11)
+   3.6156    5.7695 ^ wptr_full_inst/_249_/Q (DFCL11)
+   0.3596    6.1291 v opt_drv_101_s1_0/OUT1 (INVR03)
+   0.4036    6.5327 ^ opt_drv_101_s2_0/OUT1 (INVR05)
+   0.0007    6.5334 ^ sync_w2r_inst/_10_/D (DFCL11)
+             6.5334   data arrival time
+-------------------------------------------------------------
+(Path is unconstrained)
+
+
+Startpoint: rptr_empty_inst/_176_
+            (rising edge-triggered flip-flop clocked by RCLK)
+Endpoint: sync_r2w_inst/_11_ (rising edge-triggered flip-flop)
+Path Group: unconstrained
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    1.5024 ^ rptr_empty_inst/_176_/C (DFCL11)
+   3.6975    5.1999 ^ rptr_empty_inst/_176_/Q (DFCL11)
+   0.4918    5.6918 v opt_drv_80_s1_0/OUT1 (INVR04)
+   0.3287    6.0204 ^ opt_drv_80_s2_0/OUT1 (INVR05)
+   0.0005    6.0210 ^ sync_r2w_inst/_11_/D (DFCL11)
+             6.0210   data arrival time
+-------------------------------------------------------------
+(Path is unconstrained)
+
+
+Startpoint: rptr_empty_inst/_175_
+            (rising edge-triggered flip-flop clocked by RCLK)
+Endpoint: sync_r2w_inst/_10_ (rising edge-triggered flip-flop)
+Path Group: unconstrained
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    1.5212 ^ rptr_empty_inst/_175_/C (DFCL11)
+   3.7037    5.2249 ^ rptr_empty_inst/_175_/Q (DFCL11)
+   0.4745    5.6994 v opt_drv_83_s1_0/OUT1 (INVR04)
+   0.3198    6.0192 ^ opt_drv_83_s2_0/OUT1 (INVR05)
+   0.0004    6.0196 ^ sync_r2w_inst/_10_/D (DFCL11)
+             6.0196   data arrival time
+-------------------------------------------------------------
+(Path is unconstrained)
+
+
+Startpoint: rptr_empty_inst/_178_
+            (rising edge-triggered flip-flop clocked by RCLK)
+Endpoint: sync_r2w_inst/_13_ (rising edge-triggered flip-flop)
+Path Group: unconstrained
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    1.5182 ^ rptr_empty_inst/_178_/C (DFCL11)
+   3.6702    5.1885 ^ rptr_empty_inst/_178_/Q (DFCL11)
+   0.3594    5.5479 v opt_drv_81_s1_0/OUT1 (INVR03)
+   0.4687    6.0166 ^ opt_drv_81_s2_0/OUT1 (INVR05)
+   0.0023    6.0189 ^ sync_r2w_inst/_13_/D (DFCL11)
+             6.0189   data arrival time
+-------------------------------------------------------------
+(Path is unconstrained)
+
+
+Startpoint: rptr_empty_inst/_177_
+            (rising edge-triggered flip-flop clocked by RCLK)
+Endpoint: sync_r2w_inst/_12_ (rising edge-triggered flip-flop)
+Path Group: unconstrained
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    1.5199 ^ rptr_empty_inst/_177_/C (DFCL11)
+   3.6816    5.2015 ^ rptr_empty_inst/_177_/Q (DFCL11)
+   0.3534    5.5549 v opt_drv_98_s1_0/OUT1 (INVR03)
+   0.4117    5.9667 ^ opt_drv_98_s2_0/OUT1 (INVR05)
+   0.0005    5.9671 ^ sync_r2w_inst/_12_/D (DFCL11)
+             5.9671   data arrival time
+-------------------------------------------------------------
+(Path is unconstrained)
+
+
+Startpoint: rptr_empty_inst/_179_
+            (rising edge-triggered flip-flop clocked by RCLK)
+Endpoint: sync_r2w_inst/_14_ (rising edge-triggered flip-flop)
+Path Group: unconstrained
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    1.5055 ^ rptr_empty_inst/_179_/C (DFCL11)
+   3.6662    5.1717 ^ rptr_empty_inst/_179_/Q (DFCL11)
+   0.3587    5.5305 v opt_drv_95_s1_0/OUT1 (INVR03)
+   0.4187    5.9491 ^ opt_drv_95_s2_0/OUT1 (INVR05)
+   0.0006    5.9498 ^ sync_r2w_inst/_14_/D (DFCL11)
+             5.9498   data arrival time
+-------------------------------------------------------------
+(Path is unconstrained)
+
+

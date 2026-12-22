@@ -1,0 +1,1083 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2019  Clifford Wolf <clifford@clifford.at>           |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.9 (git sha1 1979e0b, gcc 13.3.0-6ubuntu2~24.04.1 -fPIC -Os)
+
+1. Executing Liberty frontend.
+Imported 59 cell types from liberty file.
+
+2. Executing Verilog-2005 frontend: /labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v
+Parsing Verilog input from `/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v' to AST representation.
+Generating RTLIL representation for module `\async_fifo'.
+Generating RTLIL representation for module `\sync_2ff'.
+Generating RTLIL representation for module `\rptr_empty'.
+Generating RTLIL representation for module `\wptr_full'.
+Generating RTLIL representation for module `\fifo_mem'.
+Warning: Replacing memory \mem with list of registers. See /labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:334
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \async_fifo
+Used module:     \fifo_mem
+Used module:     \wptr_full
+Used module:     \rptr_empty
+Used module:     \sync_2ff
+
+3.2. Executing AST frontend in derive mode using pre-parsed AST for module `\fifo_mem'.
+Parameter \DATA_WIDTH = 8
+Parameter \ADDR_WIDTH = 4
+Generating RTLIL representation for module `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4'.
+Warning: Replacing memory \mem with list of registers. See /labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:334
+
+3.3. Executing AST frontend in derive mode using pre-parsed AST for module `\wptr_full'.
+Parameter \ADDR_WIDTH = 4
+Generating RTLIL representation for module `$paramod\wptr_full\ADDR_WIDTH=4'.
+
+3.4. Executing AST frontend in derive mode using pre-parsed AST for module `\rptr_empty'.
+Parameter \ADDR_WIDTH = 4
+Generating RTLIL representation for module `$paramod\rptr_empty\ADDR_WIDTH=4'.
+
+3.5. Executing AST frontend in derive mode using pre-parsed AST for module `\sync_2ff'.
+Parameter \WIDTH = 5
+Generating RTLIL representation for module `$paramod\sync_2ff\WIDTH=5'.
+
+3.6. Executing AST frontend in derive mode using pre-parsed AST for module `\sync_2ff'.
+Parameter \WIDTH = 5
+Found cached RTLIL representation for module `$paramod\sync_2ff\WIDTH=5'.
+
+3.7. Analyzing design hierarchy..
+Top module:  \async_fifo
+Used module:     $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4
+Used module:     $paramod\wptr_full\ADDR_WIDTH=4
+Used module:     $paramod\rptr_empty\ADDR_WIDTH=4
+Used module:     $paramod\sync_2ff\WIDTH=5
+
+3.8. Analyzing design hierarchy..
+Top module:  \async_fifo
+Used module:     $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4
+Used module:     $paramod\wptr_full\ADDR_WIDTH=4
+Used module:     $paramod\rptr_empty\ADDR_WIDTH=4
+Used module:     $paramod\sync_2ff\WIDTH=5
+Removing unused module `\fifo_mem'.
+Removing unused module `\wptr_full'.
+Removing unused module `\rptr_empty'.
+Removing unused module `\sync_2ff'.
+Removed 4 unused modules.
+
+4. Executing PROC pass (convert processes to netlists).
+
+4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:122$415 in module $paramod\sync_2ff\WIDTH=5.
+Marked 1 switch rules as full_case in process $proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:192$413 in module $paramod\rptr_empty\ADDR_WIDTH=4.
+Marked 1 switch rules as full_case in process $proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:278$380 in module $paramod\wptr_full\ADDR_WIDTH=4.
+Removed 1 dead cases from process $proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:344$344 in module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.
+Marked 1 switch rules as full_case in process $proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:344$344 in module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.
+Removed 1 dead cases from process $proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:343$339 in module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.
+Marked 1 switch rules as full_case in process $proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:343$339 in module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.
+Removed 1 dead cases from process $proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:342$334 in module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.
+Marked 1 switch rules as full_case in process $proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:342$334 in module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.
+Removed 1 dead cases from process $proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:341$329 in module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.
+Marked 1 switch rules as full_case in process $proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:341$329 in module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.
+Removed a total of 4 dead cases.
+
+4.3. Executing PROC_INIT pass (extract init attributes).
+
+4.4. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `$paramod\sync_2ff\WIDTH=5.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:122$415'.
+Found async reset \rrst_n in `$paramod\rptr_empty\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:192$413'.
+Found async reset \wrst_n in `$paramod\wptr_full\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:278$380'.
+
+4.5. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\sync_2ff\WIDTH=5.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:122$415'.
+     1/2: $0\stage1[4:0]
+     2/2: $0\dout[4:0]
+Creating decoders for process `$paramod\rptr_empty\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:192$413'.
+     1/10: $0\rbin_p1[4:0]
+     2/10: $0\rbin[4:0]
+     3/10: $0\rempty_ctrl[0:0]
+     4/10: $0\rptr_p1[4:0]
+     5/10: $0\rptr[4:0]
+     6/10: $0\raddr_b3[3:0]
+     7/10: $0\raddr_b2[3:0]
+     8/10: $0\raddr_b1[3:0]
+     9/10: $0\raddr_b0[3:0]
+    10/10: $0\rempty[0:0]
+Creating decoders for process `$paramod\wptr_full\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:278$380'.
+     1/8: $0\wptr_p1[4:0]
+     2/8: $0\wbin_p1[4:0]
+     3/8: $0\wbin[4:0]
+     4/8: $0\wfull_ctrl[0:0]
+     5/8: $0\waddr_1hot[15:0]
+     6/8: $0\wfull_mem[15:0]
+     7/8: $0\wptr[4:0]
+     8/8: $0\wfull[0:0]
+Creating decoders for process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:344$344'.
+     1/4: $1$mem2reg_rd$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:344$216_DATA[7:0]$348
+     2/4: $0$mem2bits$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:344$212[7:0]$345
+     3/4: $0$mem2reg_rd$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:344$216_DATA[7:0]$347
+     4/4: $0$mem2reg_rd$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:344$216_ADDR[3:0]$346
+Creating decoders for process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:343$339'.
+     1/4: $1$mem2reg_rd$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:343$215_DATA[7:0]$343
+     2/4: $0$mem2bits$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:343$211[7:0]$340
+     3/4: $0$mem2reg_rd$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:343$215_DATA[7:0]$342
+     4/4: $0$mem2reg_rd$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:343$215_ADDR[3:0]$341
+Creating decoders for process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:342$334'.
+     1/4: $1$mem2reg_rd$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:342$214_DATA[7:0]$338
+     2/4: $0$mem2bits$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:342$210[7:0]$336
+     3/4: $0$mem2reg_rd$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:342$214_DATA[7:0]$335
+     4/4: $0$mem2reg_rd$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:342$214_ADDR[3:0]$337
+Creating decoders for process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:341$329'.
+     1/4: $1$mem2reg_rd$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:341$213_DATA[7:0]$333
+     2/4: $0$mem2bits$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:341$209[7:0]$330
+     3/4: $0$mem2reg_rd$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:341$213_DATA[7:0]$332
+     4/4: $0$mem2reg_rd$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:341$213_ADDR[3:0]$331
+Creating decoders for process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$328'.
+     1/2: $0\mem[15][7:0] [7:4]
+     2/2: $0\mem[15][7:0] [3:0]
+Creating decoders for process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$321'.
+     1/2: $0\mem[14][7:0] [7:4]
+     2/2: $0\mem[14][7:0] [3:0]
+Creating decoders for process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$314'.
+     1/2: $0\mem[13][7:0] [7:4]
+     2/2: $0\mem[13][7:0] [3:0]
+Creating decoders for process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$307'.
+     1/2: $0\mem[12][7:0] [7:4]
+     2/2: $0\mem[12][7:0] [3:0]
+Creating decoders for process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$300'.
+     1/2: $0\mem[11][7:0] [7:4]
+     2/2: $0\mem[11][7:0] [3:0]
+Creating decoders for process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$293'.
+     1/2: $0\mem[10][7:0] [7:4]
+     2/2: $0\mem[10][7:0] [3:0]
+Creating decoders for process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$286'.
+     1/2: $0\mem[9][7:0] [7:4]
+     2/2: $0\mem[9][7:0] [3:0]
+Creating decoders for process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$279'.
+     1/2: $0\mem[8][7:0] [7:4]
+     2/2: $0\mem[8][7:0] [3:0]
+Creating decoders for process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$272'.
+     1/2: $0\mem[7][7:0] [7:4]
+     2/2: $0\mem[7][7:0] [3:0]
+Creating decoders for process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$265'.
+     1/2: $0\mem[6][7:0] [7:4]
+     2/2: $0\mem[6][7:0] [3:0]
+Creating decoders for process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$258'.
+     1/2: $0\mem[5][7:0] [7:4]
+     2/2: $0\mem[5][7:0] [3:0]
+Creating decoders for process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$251'.
+     1/2: $0\mem[4][7:0] [7:4]
+     2/2: $0\mem[4][7:0] [3:0]
+Creating decoders for process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$244'.
+     1/2: $0\mem[3][7:0] [7:4]
+     2/2: $0\mem[3][7:0] [3:0]
+Creating decoders for process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$237'.
+     1/2: $0\mem[2][7:0] [7:4]
+     2/2: $0\mem[2][7:0] [3:0]
+Creating decoders for process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$230'.
+     1/2: $0\mem[1][7:0] [7:4]
+     2/2: $0\mem[1][7:0] [3:0]
+Creating decoders for process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$223'.
+     1/2: $0\mem[0][7:0] [7:4]
+     2/2: $0\mem[0][7:0] [3:0]
+
+4.6. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$mem2bits$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:344$212' from process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:344$344'.
+No latch inferred for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$mem2reg_rd$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:344$216_ADDR' from process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:344$344'.
+No latch inferred for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$mem2reg_rd$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:344$216_DATA' from process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:344$344'.
+No latch inferred for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$mem2bits$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:343$211' from process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:343$339'.
+No latch inferred for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$mem2reg_rd$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:343$215_ADDR' from process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:343$339'.
+No latch inferred for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$mem2reg_rd$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:343$215_DATA' from process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:343$339'.
+No latch inferred for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$mem2reg_rd$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:342$214_DATA' from process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:342$334'.
+No latch inferred for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$mem2bits$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:342$210' from process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:342$334'.
+No latch inferred for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$mem2reg_rd$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:342$214_ADDR' from process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:342$334'.
+No latch inferred for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$mem2bits$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:341$209' from process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:341$329'.
+No latch inferred for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$mem2reg_rd$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:341$213_ADDR' from process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:341$329'.
+No latch inferred for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$mem2reg_rd$\mem$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:341$213_DATA' from process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:341$329'.
+
+4.7. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod\sync_2ff\WIDTH=5.\dout' using process `$paramod\sync_2ff\WIDTH=5.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:122$415'.
+  created $adff cell `$procdff$549' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\sync_2ff\WIDTH=5.\stage1' using process `$paramod\sync_2ff\WIDTH=5.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:122$415'.
+  created $adff cell `$procdff$550' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\rptr_empty\ADDR_WIDTH=4.\rempty' using process `$paramod\rptr_empty\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:192$413'.
+  created $adff cell `$procdff$551' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\rptr_empty\ADDR_WIDTH=4.\raddr_b0' using process `$paramod\rptr_empty\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:192$413'.
+  created $adff cell `$procdff$552' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\rptr_empty\ADDR_WIDTH=4.\raddr_b1' using process `$paramod\rptr_empty\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:192$413'.
+  created $adff cell `$procdff$553' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\rptr_empty\ADDR_WIDTH=4.\raddr_b2' using process `$paramod\rptr_empty\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:192$413'.
+  created $adff cell `$procdff$554' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\rptr_empty\ADDR_WIDTH=4.\raddr_b3' using process `$paramod\rptr_empty\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:192$413'.
+  created $adff cell `$procdff$555' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\rptr_empty\ADDR_WIDTH=4.\rptr' using process `$paramod\rptr_empty\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:192$413'.
+  created $adff cell `$procdff$556' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\rptr_empty\ADDR_WIDTH=4.\rptr_p1' using process `$paramod\rptr_empty\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:192$413'.
+  created $adff cell `$procdff$557' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\rptr_empty\ADDR_WIDTH=4.\rempty_ctrl' using process `$paramod\rptr_empty\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:192$413'.
+  created $adff cell `$procdff$558' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\rptr_empty\ADDR_WIDTH=4.\rbin' using process `$paramod\rptr_empty\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:192$413'.
+  created $adff cell `$procdff$559' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\rptr_empty\ADDR_WIDTH=4.\rbin_p1' using process `$paramod\rptr_empty\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:192$413'.
+  created $adff cell `$procdff$560' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\wptr_full\ADDR_WIDTH=4.\wfull' using process `$paramod\wptr_full\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:278$380'.
+  created $adff cell `$procdff$561' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\wptr_full\ADDR_WIDTH=4.\wptr' using process `$paramod\wptr_full\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:278$380'.
+  created $adff cell `$procdff$562' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\wptr_full\ADDR_WIDTH=4.\wfull_mem' using process `$paramod\wptr_full\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:278$380'.
+  created $adff cell `$procdff$563' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\wptr_full\ADDR_WIDTH=4.\waddr_1hot' using process `$paramod\wptr_full\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:278$380'.
+  created $adff cell `$procdff$564' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\wptr_full\ADDR_WIDTH=4.\wfull_ctrl' using process `$paramod\wptr_full\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:278$380'.
+  created $adff cell `$procdff$565' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\wptr_full\ADDR_WIDTH=4.\wbin' using process `$paramod\wptr_full\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:278$380'.
+  created $adff cell `$procdff$566' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\wptr_full\ADDR_WIDTH=4.\wbin_p1' using process `$paramod\wptr_full\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:278$380'.
+  created $adff cell `$procdff$567' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\wptr_full\ADDR_WIDTH=4.\wptr_p1' using process `$paramod\wptr_full\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:278$380'.
+  created $adff cell `$procdff$568' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.\mem[15]' using process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$328'.
+  created $dff cell `$procdff$569' with positive edge clock.
+Creating register for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.\mem[14]' using process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$321'.
+  created $dff cell `$procdff$570' with positive edge clock.
+Creating register for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.\mem[13]' using process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$314'.
+  created $dff cell `$procdff$571' with positive edge clock.
+Creating register for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.\mem[12]' using process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$307'.
+  created $dff cell `$procdff$572' with positive edge clock.
+Creating register for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.\mem[11]' using process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$300'.
+  created $dff cell `$procdff$573' with positive edge clock.
+Creating register for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.\mem[10]' using process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$293'.
+  created $dff cell `$procdff$574' with positive edge clock.
+Creating register for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.\mem[9]' using process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$286'.
+  created $dff cell `$procdff$575' with positive edge clock.
+Creating register for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.\mem[8]' using process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$279'.
+  created $dff cell `$procdff$576' with positive edge clock.
+Creating register for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.\mem[7]' using process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$272'.
+  created $dff cell `$procdff$577' with positive edge clock.
+Creating register for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.\mem[6]' using process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$265'.
+  created $dff cell `$procdff$578' with positive edge clock.
+Creating register for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.\mem[5]' using process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$258'.
+  created $dff cell `$procdff$579' with positive edge clock.
+Creating register for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.\mem[4]' using process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$251'.
+  created $dff cell `$procdff$580' with positive edge clock.
+Creating register for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.\mem[3]' using process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$244'.
+  created $dff cell `$procdff$581' with positive edge clock.
+Creating register for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.\mem[2]' using process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$237'.
+  created $dff cell `$procdff$582' with positive edge clock.
+Creating register for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.\mem[1]' using process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$230'.
+  created $dff cell `$procdff$583' with positive edge clock.
+Creating register for signal `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.\mem[0]' using process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$223'.
+  created $dff cell `$procdff$584' with positive edge clock.
+
+4.8. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `$paramod\sync_2ff\WIDTH=5.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:122$415'.
+Removing empty process `$paramod\rptr_empty\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:192$413'.
+Removing empty process `$paramod\wptr_full\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:278$380'.
+Found and cleaned up 1 empty switch in `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:344$344'.
+Removing empty process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:344$344'.
+Found and cleaned up 1 empty switch in `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:343$339'.
+Removing empty process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:343$339'.
+Found and cleaned up 1 empty switch in `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:342$334'.
+Removing empty process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:342$334'.
+Found and cleaned up 1 empty switch in `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:341$329'.
+Removing empty process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:341$329'.
+Found and cleaned up 2 empty switches in `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$328'.
+Removing empty process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$328'.
+Found and cleaned up 2 empty switches in `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$321'.
+Removing empty process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$321'.
+Found and cleaned up 2 empty switches in `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$314'.
+Removing empty process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$314'.
+Found and cleaned up 2 empty switches in `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$307'.
+Removing empty process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$307'.
+Found and cleaned up 2 empty switches in `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$300'.
+Removing empty process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$300'.
+Found and cleaned up 2 empty switches in `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$293'.
+Removing empty process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$293'.
+Found and cleaned up 2 empty switches in `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$286'.
+Removing empty process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$286'.
+Found and cleaned up 2 empty switches in `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$279'.
+Removing empty process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$279'.
+Found and cleaned up 2 empty switches in `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$272'.
+Removing empty process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$272'.
+Found and cleaned up 2 empty switches in `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$265'.
+Removing empty process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$265'.
+Found and cleaned up 2 empty switches in `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$258'.
+Removing empty process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$258'.
+Found and cleaned up 2 empty switches in `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$251'.
+Removing empty process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$251'.
+Found and cleaned up 2 empty switches in `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$244'.
+Removing empty process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$244'.
+Found and cleaned up 2 empty switches in `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$237'.
+Removing empty process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$237'.
+Found and cleaned up 2 empty switches in `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$230'.
+Removing empty process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$230'.
+Found and cleaned up 2 empty switches in `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$223'.
+Removing empty process `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.$proc$/labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/1_rtl/async_fifo.v:333$223'.
+Cleaned up 36 empty switches.
+
+5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\sync_2ff\WIDTH=5.
+Optimizing module $paramod\rptr_empty\ADDR_WIDTH=4.
+Optimizing module $paramod\wptr_full\ADDR_WIDTH=4.
+Optimizing module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.
+<suppressed ~4 debug messages>
+Optimizing module async_fifo.
+
+6. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\sync_2ff\WIDTH=5..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\rptr_empty\ADDR_WIDTH=4..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\wptr_full\ADDR_WIDTH=4..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \async_fifo..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~47 debug messages>
+
+7. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\sync_2ff\WIDTH=5.
+  Optimizing cells in module $paramod\rptr_empty\ADDR_WIDTH=4.
+  Optimizing cells in module $paramod\wptr_full\ADDR_WIDTH=4.
+  Optimizing cells in module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.
+  Optimizing cells in module \async_fifo.
+Performed a total of 0 changes.
+
+8. Executing OPT_RMDFF pass (remove dff with constant values).
+
+9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\sync_2ff\WIDTH=5..
+Finding unused cells or wires in module $paramod\rptr_empty\ADDR_WIDTH=4..
+Finding unused cells or wires in module $paramod\wptr_full\ADDR_WIDTH=4..
+Finding unused cells or wires in module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4..
+Finding unused cells or wires in module \async_fifo..
+Removed 5 unused cells and 178 unused wires.
+<suppressed ~11 debug messages>
+
+10. Executing FSM pass (extract and optimize FSM).
+
+10.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+10.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+10.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+10.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4..
+Finding unused cells or wires in module $paramod\rptr_empty\ADDR_WIDTH=4..
+Finding unused cells or wires in module $paramod\sync_2ff\WIDTH=5..
+Finding unused cells or wires in module $paramod\wptr_full\ADDR_WIDTH=4..
+Finding unused cells or wires in module \async_fifo..
+
+10.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+10.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+10.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+10.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+11. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.
+Optimizing module $paramod\rptr_empty\ADDR_WIDTH=4.
+Optimizing module $paramod\sync_2ff\WIDTH=5.
+Optimizing module $paramod\wptr_full\ADDR_WIDTH=4.
+Optimizing module async_fifo.
+
+12. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\rptr_empty\ADDR_WIDTH=4..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\sync_2ff\WIDTH=5..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\wptr_full\ADDR_WIDTH=4..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \async_fifo..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~46 debug messages>
+
+13. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.
+  Optimizing cells in module $paramod\rptr_empty\ADDR_WIDTH=4.
+  Optimizing cells in module $paramod\sync_2ff\WIDTH=5.
+  Optimizing cells in module $paramod\wptr_full\ADDR_WIDTH=4.
+  Optimizing cells in module \async_fifo.
+Performed a total of 0 changes.
+
+14. Executing OPT_RMDFF pass (remove dff with constant values).
+
+15. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4..
+Finding unused cells or wires in module $paramod\rptr_empty\ADDR_WIDTH=4..
+Finding unused cells or wires in module $paramod\sync_2ff\WIDTH=5..
+Finding unused cells or wires in module $paramod\wptr_full\ADDR_WIDTH=4..
+Finding unused cells or wires in module \async_fifo..
+
+16. Executing MEMORY pass.
+
+16.1. Executing MEMORY_DFF pass (merging $dff cells to $memrd and $memwr).
+
+16.2. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4..
+Finding unused cells or wires in module $paramod\rptr_empty\ADDR_WIDTH=4..
+Finding unused cells or wires in module $paramod\sync_2ff\WIDTH=5..
+Finding unused cells or wires in module $paramod\wptr_full\ADDR_WIDTH=4..
+Finding unused cells or wires in module \async_fifo..
+
+16.3. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+16.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4..
+Finding unused cells or wires in module $paramod\rptr_empty\ADDR_WIDTH=4..
+Finding unused cells or wires in module $paramod\sync_2ff\WIDTH=5..
+Finding unused cells or wires in module $paramod\wptr_full\ADDR_WIDTH=4..
+Finding unused cells or wires in module \async_fifo..
+
+16.5. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+16.6. Executing MEMORY_MAP pass (converting $mem cells to logic and flip-flops).
+
+17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.
+Optimizing module $paramod\rptr_empty\ADDR_WIDTH=4.
+Optimizing module $paramod\sync_2ff\WIDTH=5.
+Optimizing module $paramod\wptr_full\ADDR_WIDTH=4.
+Optimizing module async_fifo.
+
+18. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\rptr_empty\ADDR_WIDTH=4..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\sync_2ff\WIDTH=5..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\wptr_full\ADDR_WIDTH=4..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \async_fifo..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~46 debug messages>
+
+19. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.
+  Optimizing cells in module $paramod\rptr_empty\ADDR_WIDTH=4.
+  Optimizing cells in module $paramod\sync_2ff\WIDTH=5.
+  Optimizing cells in module $paramod\wptr_full\ADDR_WIDTH=4.
+  Optimizing cells in module \async_fifo.
+Performed a total of 0 changes.
+
+20. Executing OPT_RMDFF pass (remove dff with constant values).
+
+21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4..
+Finding unused cells or wires in module $paramod\rptr_empty\ADDR_WIDTH=4..
+Finding unused cells or wires in module $paramod\sync_2ff\WIDTH=5..
+Finding unused cells or wires in module $paramod\wptr_full\ADDR_WIDTH=4..
+Finding unused cells or wires in module \async_fifo..
+
+22. Executing TECHMAP pass (map to technology primitives).
+
+22.1. Executing Verilog-2005 frontend: <techmap.v>
+Parsing Verilog input from `<techmap.v>' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+22.2. Continuing TECHMAP pass.
+Using template $paramod\_90_pmux\WIDTH=8\S_WIDTH=16 for cells of type $pmux.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $adff.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=5\B_WIDTH=5\Y_WIDTH=5 for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=5 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $or.
+No more expansions possible.
+<suppressed ~581 debug messages>
+
+23. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.
+<suppressed ~112 debug messages>
+Optimizing module $paramod\rptr_empty\ADDR_WIDTH=4.
+<suppressed ~29 debug messages>
+Optimizing module $paramod\sync_2ff\WIDTH=5.
+Optimizing module $paramod\wptr_full\ADDR_WIDTH=4.
+<suppressed ~29 debug messages>
+Optimizing module async_fifo.
+
+24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\rptr_empty\ADDR_WIDTH=4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\sync_2ff\WIDTH=5..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\wptr_full\ADDR_WIDTH=4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \async_fifo..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.
+  Optimizing cells in module $paramod\rptr_empty\ADDR_WIDTH=4.
+  Optimizing cells in module $paramod\sync_2ff\WIDTH=5.
+  Optimizing cells in module $paramod\wptr_full\ADDR_WIDTH=4.
+  Optimizing cells in module \async_fifo.
+Performed a total of 0 changes.
+
+26. Executing OPT_RMDFF pass (remove dff with constant values).
+
+27. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4..
+Finding unused cells or wires in module $paramod\rptr_empty\ADDR_WIDTH=4..
+Finding unused cells or wires in module $paramod\sync_2ff\WIDTH=5..
+Finding unused cells or wires in module $paramod\wptr_full\ADDR_WIDTH=4..
+Finding unused cells or wires in module \async_fifo..
+Removed 772 unused cells and 396 unused wires.
+<suppressed ~775 debug messages>
+
+28. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell DFFL11 (noninv, pins=4, area=5.33) is a direct match for cell type $_DFF_P_.
+  cell DFCL11 (noninv, pins=5, area=7.33) is a direct match for cell type $_DFF_PN0_.
+  cell DFPR11 (noninv, pins=5, area=7.33) is a direct match for cell type $_DFF_PN1_.
+  cell DFPC11 (noninv, pins=6, area=8.33) is a direct match for cell type $_DFFSR_PNN_.
+  create mapping for $_DFF_PP0_ from mapping for $_DFF_PN0_.
+  create mapping for $_DFF_PP1_ from mapping for $_DFF_PN1_.
+  create mapping for $_DFFSR_PPN_ from mapping for $_DFFSR_PNN_.
+  create mapping for $_DFFSR_PNP_ from mapping for $_DFFSR_PNN_.
+  create mapping for $_DFFSR_PPP_ from mapping for $_DFFSR_PNP_.
+  create mapping for $_DFF_N_ from mapping for $_DFF_P_.
+  create mapping for $_DFF_NN0_ from mapping for $_DFF_PN0_.
+  create mapping for $_DFF_NP0_ from mapping for $_DFF_NN0_.
+  create mapping for $_DFF_NN1_ from mapping for $_DFF_NN0_.
+  create mapping for $_DFF_NP1_ from mapping for $_DFF_NN1_.
+  create mapping for $_DFFSR_NNN_ from mapping for $_DFFSR_PNN_.
+  create mapping for $_DFFSR_NPN_ from mapping for $_DFFSR_NNN_.
+  create mapping for $_DFFSR_NNP_ from mapping for $_DFFSR_NNN_.
+  create mapping for $_DFFSR_NPP_ from mapping for $_DFFSR_NNP_.
+  final dff cell mappings:
+    DFFL11 _DFF_N_ (.C(~C), .D( D), .Q( Q), .QB(~Q));
+    DFFL11 _DFF_P_ (.C( C), .D( D), .Q( Q), .QB(~Q));
+    DFCL11 _DFF_NN0_ (.C(~C), .CLR( R), .D( D), .Q( Q), .QB(~Q));
+    DFCL11 _DFF_NN1_ (.C(~C), .CLR( R), .D(~D), .Q(~Q), .QB( Q));
+    DFCL11 _DFF_NP0_ (.C(~C), .CLR(~R), .D( D), .Q( Q), .QB(~Q));
+    DFCL11 _DFF_NP1_ (.C(~C), .CLR(~R), .D(~D), .Q(~Q), .QB( Q));
+    DFCL11 _DFF_PN0_ (.C( C), .CLR( R), .D( D), .Q( Q), .QB(~Q));
+    DFPR11 _DFF_PN1_ (.C( C), .D( D), .PRB( R), .Q( Q), .QB(~Q));
+    DFCL11 _DFF_PP0_ (.C( C), .CLR(~R), .D( D), .Q( Q), .QB(~Q));
+    DFPR11 _DFF_PP1_ (.C( C), .D( D), .PRB(~R), .Q( Q), .QB(~Q));
+    DFPC11 _DFFSR_NNN_ (.C(~C), .CLR( R), .D( D), .PRB( S), .Q( Q), .QB(~Q));
+    DFPC11 _DFFSR_NNP_ (.C(~C), .CLR(~R), .D( D), .PRB( S), .Q( Q), .QB(~Q));
+    DFPC11 _DFFSR_NPN_ (.C(~C), .CLR( R), .D( D), .PRB(~S), .Q( Q), .QB(~Q));
+    DFPC11 _DFFSR_NPP_ (.C(~C), .CLR(~R), .D( D), .PRB(~S), .Q( Q), .QB(~Q));
+    DFPC11 _DFFSR_PNN_ (.C( C), .CLR( R), .D( D), .PRB( S), .Q( Q), .QB(~Q));
+    DFPC11 _DFFSR_PNP_ (.C( C), .CLR(~R), .D( D), .PRB( S), .Q( Q), .QB(~Q));
+    DFPC11 _DFFSR_PPN_ (.C( C), .CLR( R), .D( D), .PRB(~S), .Q( Q), .QB(~Q));
+    DFPC11 _DFFSR_PPP_ (.C( C), .CLR(~R), .D( D), .PRB(~S), .Q( Q), .QB(~Q));
+Mapping DFF cells in module `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4':
+  mapped 128 $_DFF_P_ cells to \DFFL11 cells.
+Mapping DFF cells in module `$paramod\rptr_empty\ADDR_WIDTH=4':
+  mapped 33 $_DFF_PN0_ cells to \DFCL11 cells.
+  mapped 4 $_DFF_PN1_ cells to \DFPR11 cells.
+Mapping DFF cells in module `$paramod\sync_2ff\WIDTH=5':
+  mapped 10 $_DFF_PN0_ cells to \DFCL11 cells.
+Mapping DFF cells in module `$paramod\wptr_full\ADDR_WIDTH=4':
+  mapped 46 $_DFF_PN0_ cells to \DFCL11 cells.
+  mapped 3 $_DFF_PN1_ cells to \DFPR11 cells.
+Mapping DFF cells in module `\async_fifo':
+
+29. Executing ABC pass (technology mapping using ABC).
+
+29.1. Extracting gate netlist of module `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4' to `<abc-temp-dir>/input.blif'..
+Extracted 924 gates and 1111 wires to a netlist network with 185 inputs and 168 outputs.
+
+29.1.1. Executing ABC.
+Running ABC command: <yosys-exe-dir>/yosys-abc -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /labroot/OpenLane/async_fifo_scl800/config/cp8d_core_typ.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.01 sec
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TRAN00".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TINV01".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TINV00".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF01".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFCL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTPR11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTPC11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFPR11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTCH11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTCL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFPC11".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF00".
+ABC: Scl_LibertyReadGenlib() skipped cell "XOR300" due to dont_use attribute.
+ABC: Library "cp8d_core_typ" from "/labroot/OpenLane/async_fifo_scl800/config/cp8d_core_typ.lib" has 45 cells (13 skipped: 8 seq; 5 tri-state; 0 no func; 1 dont_use).  Time =     0.02 sec
+ABC: Memory =    2.54 MB. Time =     0.02 sec
+ABC: Gates with more than 2 outputs are not supported.
+ABC: Gates with more than 2 outputs are not supported.
+ABC: Warning: Detected 6 multi-output gates (for example, "ADR100").
+ABC: + strash 
+ABC: + ifraig 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + retime -D 5500 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf -D 5500 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+29.1.2. Re-integrating ABC results.
+ABC RESULTS:            ADNR00 cells:        2
+ABC RESULTS:            AND300 cells:        1
+ABC RESULTS:            AND400 cells:       18
+ABC RESULTS:            AND500 cells:        6
+ABC RESULTS:            AOI400 cells:        3
+ABC RESULTS:            INVR00 cells:      144
+ABC RESULTS:            MX2100 cells:      128
+ABC RESULTS:            NND200 cells:       20
+ABC RESULTS:            NND300 cells:       12
+ABC RESULTS:            NND400 cells:       64
+ABC RESULTS:            NND500 cells:       52
+ABC RESULTS:            NOR200 cells:       50
+ABC RESULTS:            NOR300 cells:        1
+ABC RESULTS:            OR3100 cells:        4
+ABC RESULTS:        internal signals:      758
+ABC RESULTS:           input signals:      185
+ABC RESULTS:          output signals:      168
+Removing temp directory.
+
+29.2. Extracting gate netlist of module `$paramod\rptr_empty\ADDR_WIDTH=4' to `<abc-temp-dir>/input.blif'..
+Extracted 71 gates and 102 wires to a netlist network with 30 inputs and 20 outputs.
+
+29.2.1. Executing ABC.
+Running ABC command: <yosys-exe-dir>/yosys-abc -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /labroot/OpenLane/async_fifo_scl800/config/cp8d_core_typ.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.01 sec
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TRAN00".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TINV01".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TINV00".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF01".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFCL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTPR11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTPC11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFPR11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTCH11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTCL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFPC11".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF00".
+ABC: Scl_LibertyReadGenlib() skipped cell "XOR300" due to dont_use attribute.
+ABC: Library "cp8d_core_typ" from "/labroot/OpenLane/async_fifo_scl800/config/cp8d_core_typ.lib" has 45 cells (13 skipped: 8 seq; 5 tri-state; 0 no func; 1 dont_use).  Time =     0.02 sec
+ABC: Memory =    2.54 MB. Time =     0.02 sec
+ABC: Gates with more than 2 outputs are not supported.
+ABC: Gates with more than 2 outputs are not supported.
+ABC: Warning: Detected 6 multi-output gates (for example, "ADR100").
+ABC: + strash 
+ABC: + ifraig 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + retime -D 5500 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf -D 5500 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+29.2.2. Re-integrating ABC results.
+ABC RESULTS:            ADNR00 cells:        2
+ABC RESULTS:            AND200 cells:        1
+ABC RESULTS:            AND400 cells:        1
+ABC RESULTS:            AOI400 cells:        2
+ABC RESULTS:            INVR00 cells:       16
+ABC RESULTS:            MX2100 cells:       12
+ABC RESULTS:            NND200 cells:       13
+ABC RESULTS:            NND300 cells:        2
+ABC RESULTS:            NND400 cells:        1
+ABC RESULTS:            NND500 cells:        2
+ABC RESULTS:            NOR200 cells:        2
+ABC RESULTS:            OAI400 cells:        2
+ABC RESULTS:            OR3100 cells:        1
+ABC RESULTS:            ORND00 cells:        2
+ABC RESULTS:            XNR200 cells:       12
+ABC RESULTS:            XOR200 cells:        1
+ABC RESULTS:        internal signals:       52
+ABC RESULTS:           input signals:       30
+ABC RESULTS:          output signals:       20
+Removing temp directory.
+
+29.3. Extracting gate netlist of module `$paramod\sync_2ff\WIDTH=5' to `<abc-temp-dir>/input.blif'..
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+29.4. Extracting gate netlist of module `$paramod\wptr_full\ADDR_WIDTH=4' to `<abc-temp-dir>/input.blif'..
+Extracted 85 gates and 128 wires to a netlist network with 42 inputs and 32 outputs.
+
+29.4.1. Executing ABC.
+Running ABC command: <yosys-exe-dir>/yosys-abc -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /labroot/OpenLane/async_fifo_scl800/config/cp8d_core_typ.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.01 sec
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TRAN00".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TINV01".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TINV00".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF01".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFCL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTPR11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTPC11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFPR11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTCH11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTCL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFPC11".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF00".
+ABC: Scl_LibertyReadGenlib() skipped cell "XOR300" due to dont_use attribute.
+ABC: Library "cp8d_core_typ" from "/labroot/OpenLane/async_fifo_scl800/config/cp8d_core_typ.lib" has 45 cells (13 skipped: 8 seq; 5 tri-state; 0 no func; 1 dont_use).  Time =     0.02 sec
+ABC: Memory =    2.54 MB. Time =     0.02 sec
+ABC: Gates with more than 2 outputs are not supported.
+ABC: Gates with more than 2 outputs are not supported.
+ABC: Warning: Detected 6 multi-output gates (for example, "ADR100").
+ABC: + strash 
+ABC: + ifraig 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + retime -D 5500 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf -D 5500 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+29.4.2. Re-integrating ABC results.
+ABC RESULTS:            ADNR00 cells:        4
+ABC RESULTS:            AND200 cells:        1
+ABC RESULTS:            AND300 cells:        1
+ABC RESULTS:            AOI400 cells:        2
+ABC RESULTS:            INVR00 cells:       25
+ABC RESULTS:            MX2100 cells:       23
+ABC RESULTS:            NND200 cells:        8
+ABC RESULTS:            NND300 cells:        1
+ABC RESULTS:            NND400 cells:        3
+ABC RESULTS:            NND500 cells:        2
+ABC RESULTS:            NOR200 cells:        6
+ABC RESULTS:            OAI400 cells:        1
+ABC RESULTS:            OR2100 cells:        1
+ABC RESULTS:            ORND00 cells:        2
+ABC RESULTS:            XNR200 cells:       13
+ABC RESULTS:            XOR200 cells:        1
+ABC RESULTS:        internal signals:       54
+ABC RESULTS:           input signals:       42
+ABC RESULTS:          output signals:       32
+Removing temp directory.
+
+29.5. Extracting gate netlist of module `\async_fifo' to `<abc-temp-dir>/input.blif'..
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+30. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4.
+Optimizing module $paramod\rptr_empty\ADDR_WIDTH=4.
+Optimizing module $paramod\sync_2ff\WIDTH=5.
+Optimizing module $paramod\wptr_full\ADDR_WIDTH=4.
+Optimizing module async_fifo.
+
+31. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4..
+Finding unused cells or wires in module $paramod\rptr_empty\ADDR_WIDTH=4..
+Finding unused cells or wires in module $paramod\sync_2ff\WIDTH=5..
+Finding unused cells or wires in module $paramod\wptr_full\ADDR_WIDTH=4..
+Finding unused cells or wires in module \async_fifo..
+Removed 0 unused cells and 913 unused wires.
+<suppressed ~11 debug messages>
+
+32. Executing SETUNDEF pass (replace undef values with defined constants).
+
+33. Executing HILOMAP pass (mapping to constant drivers).
+
+34. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4..
+Finding unused cells or wires in module $paramod\rptr_empty\ADDR_WIDTH=4..
+Finding unused cells or wires in module $paramod\sync_2ff\WIDTH=5..
+Finding unused cells or wires in module $paramod\wptr_full\ADDR_WIDTH=4..
+Finding unused cells or wires in module \async_fifo..
+
+35. Printing statistics.
+
+=== $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4 ===
+
+   Number of wires:                509
+   Number of wire bits:            819
+   Number of public wires:          28
+   Number of public wire bits:     226
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                633
+     ADNR00                          2
+     AND300                          1
+     AND400                         18
+     AND500                          6
+     AOI400                          3
+     DFFL11                        128
+     INVR00                        144
+     MX2100                        128
+     NND200                         20
+     NND300                         12
+     NND400                         64
+     NND500                         52
+     NOR200                         50
+     NOR300                          1
+     OR3100                          4
+
+   Chip area for module '$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4': 1665.440000
+
+=== $paramod\rptr_empty\ADDR_WIDTH=4 ===
+
+   Number of wires:                108
+   Number of wire bits:            160
+   Number of public wires:          20
+   Number of public wire bits:      72
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                109
+     ADNR00                          2
+     AND200                          1
+     AND400                          1
+     AOI400                          2
+     DFCL11                         33
+     DFPR11                          4
+     INVR00                         16
+     MX2100                         12
+     NND200                         13
+     NND300                          2
+     NND400                          1
+     NND500                          2
+     NOR200                          2
+     OAI400                          2
+     OR3100                          1
+     ORND00                          2
+     XNR200                         12
+     XOR200                          1
+
+   Chip area for module '$paramod\rptr_empty\ADDR_WIDTH=4': 424.240000
+
+=== $paramod\sync_2ff\WIDTH=5 ===
+
+   Number of wires:                 15
+   Number of wire bits:             27
+   Number of public wires:           5
+   Number of public wire bits:      17
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 10
+     DFCL11                         10
+
+   Chip area for module '$paramod\sync_2ff\WIDTH=5': 73.300000
+
+=== $paramod\wptr_full\ADDR_WIDTH=4 ===
+
+   Number of wires:                128
+   Number of wire bits:            209
+   Number of public wires:          17
+   Number of public wire bits:      83
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                143
+     ADNR00                          4
+     AND200                          1
+     AND300                          1
+     AOI400                          2
+     DFCL11                         46
+     DFPR11                          3
+     INVR00                         25
+     MX2100                         23
+     NND200                          8
+     NND300                          1
+     NND400                          3
+     NND500                          2
+     NOR200                          6
+     OAI400                          1
+     OR2100                          1
+     ORND00                          2
+     XNR200                         13
+     XOR200                          1
+
+   Chip area for module '$paramod\wptr_full\ADDR_WIDTH=4': 556.900000
+
+=== async_fifo ===
+
+   Number of wires:                 20
+   Number of wire bits:             92
+   Number of public wires:          20
+   Number of public wire bits:      92
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  5
+     $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4      1
+     $paramod\rptr_empty\ADDR_WIDTH=4      1
+     $paramod\sync_2ff\WIDTH=5       2
+     $paramod\wptr_full\ADDR_WIDTH=4      1
+
+   Area for cell type $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4 is unknown!
+   Area for cell type $paramod\wptr_full\ADDR_WIDTH=4 is unknown!
+   Area for cell type $paramod\rptr_empty\ADDR_WIDTH=4 is unknown!
+   Area for cell type $paramod\sync_2ff\WIDTH=5 is unknown!
+
+=== design hierarchy ===
+
+   async_fifo                        1
+     $paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4      1
+     $paramod\rptr_empty\ADDR_WIDTH=4      1
+     $paramod\sync_2ff\WIDTH=5       2
+     $paramod\wptr_full\ADDR_WIDTH=4      1
+
+   Number of wires:                795
+   Number of wire bits:           1334
+   Number of public wires:          95
+   Number of public wire bits:     507
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                905
+     ADNR00                          8
+     AND200                          2
+     AND300                          2
+     AND400                         19
+     AND500                          6
+     AOI400                          7
+     DFCL11                         99
+     DFFL11                        128
+     DFPR11                          7
+     INVR00                        185
+     MX2100                        163
+     NND200                         41
+     NND300                         15
+     NND400                         68
+     NND500                         56
+     NOR200                         58
+     NOR300                          1
+     OAI400                          3
+     OR2100                          1
+     OR3100                          5
+     ORND00                          4
+     XNR200                         25
+     XOR200                          2
+
+   Chip area for top module '\async_fifo': 2793.180000
+
+36. Executing Verilog backend.
+[STAGE 1 DONE]: Optimized synthesis -> /labroot/OpenLane/async_fifo_scl800/opt_100mhz_66mhz/3_synthesis/async_fifo_sys.v
+Dumping module `$paramod\fifo_mem\DATA_WIDTH=8\ADDR_WIDTH=4'.
+Dumping module `$paramod\rptr_empty\ADDR_WIDTH=4'.
+Dumping module `$paramod\sync_2ff\WIDTH=5'.
+Dumping module `$paramod\wptr_full\ADDR_WIDTH=4'.
+Dumping module `\async_fifo'.
+
+Warnings: 1 unique messages, 2 total
+End of script. Logfile hash: 6bcc2b5d2f
+CPU: user 0.45s system 0.04s, MEM: 30.13 MB total, 20.11 MB resident
+Yosys 0.9 (git sha1 1979e0b, gcc 13.3.0-6ubuntu2~24.04.1 -fPIC -Os)
+Time spent: 22% 2x write_verilog (0 sec), 18% 10x opt_clean (0 sec), ...

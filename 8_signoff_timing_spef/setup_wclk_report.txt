@@ -1,0 +1,580 @@
+Startpoint: sync_r2w_inst/_16_ (rising edge-triggered flip-flop clocked by WCLK)
+Endpoint: wptr_full_inst/_234_ (rising edge-triggered flip-flop clocked by WCLK)
+Path Group: WCLK
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+                       0.0000    0.0000   clock WCLK (rise edge)
+                       0.0000    0.0000   clock source latency
+   0.1431    0.0000    0.0000    0.0000 ^ wclk (in)
+             0.0048    0.0039    0.0039 ^ clkbuf_0_wclk/IN1 (INVR05)
+   0.0995    0.1944    0.2988    0.3026 v clkbuf_0_wclk/OUT1 (INVR05)
+             0.1944    0.0003    0.3029 v opt_clkw_s1_0/IN1 (INVR05)
+   0.2300    0.4378    0.5377    0.8407 ^ opt_clkw_s1_0/OUT1 (INVR05)
+             0.4378    0.0024    0.8431 ^ opt_clkw_s2_0/IN1 (INVR05)
+   0.2416    0.4446    0.7307    1.5738 v opt_clkw_s2_0/OUT1 (INVR05)
+             0.4446    0.0033    1.5771 v clkbuf_dup_wclk_2/IN1 (INVR05)
+   0.1877    0.3935    0.5622    2.1393 ^ clkbuf_dup_wclk_2/OUT1 (INVR05)
+             0.3935    0.0038    2.1431 ^ sync_r2w_inst/_16_/C (DFCL11)
+   0.0657    0.4033    3.7353    5.8784 ^ sync_r2w_inst/_16_/Q (DFCL11)
+             0.4033    0.0007    5.8791 ^ wptr_full_inst/_161_/IN2 (XOR200)
+   0.0356    0.5242    2.2050    8.0841 v wptr_full_inst/_161_/OUT1 (XOR200)
+             0.5242    0.0001    8.0842 v wptr_full_inst/_162_/IN2 (NOR201)
+   0.0307    0.3221    0.4339    8.5181 ^ wptr_full_inst/_162_/OUT1 (NOR201)
+             0.3221    0.0000    8.5181 ^ wptr_full_inst/_163_/IN5 (NND500)
+   0.0509    0.6927    0.8487    9.3668 v wptr_full_inst/_163_/OUT1 (NND500)
+             0.6927    0.0000    9.3668 v wptr_full_inst/_172_/IN2 (OAI400)
+   0.0530    0.7616    0.9240   10.2908 ^ wptr_full_inst/_172_/OUT1 (OAI400)
+             0.7616    0.0002   10.2910 ^ opt_drv_60_s1_0/IN1 (INVR05)
+   0.1690    0.4099    0.7009   10.9919 v opt_drv_60_s1_0/OUT1 (INVR05)
+             0.4099    0.0012   10.9931 v opt_drv_60_s2_0/IN1 (INVR05)
+   0.1780    0.3739    0.5320   11.5251 ^ opt_drv_60_s2_0/OUT1 (INVR05)
+             0.3739    0.0020   11.5271 ^ wptr_full_inst/_234_/D (DFCL11)
+                                11.5271   data arrival time
+
+                      10.0000   10.0000   clock WCLK (rise edge)
+                       0.0000   10.0000   clock source latency
+   0.1431    0.0000    0.0000   10.0000 ^ wclk (in)
+             0.0048    0.0039   10.0039 ^ clkbuf_0_wclk/IN1 (INVR05)
+   0.0995    0.1944    0.2988   10.3026 v clkbuf_0_wclk/OUT1 (INVR05)
+             0.1944    0.0003   10.3029 v opt_clkw_s1_0/IN1 (INVR05)
+   0.2300    0.4378    0.5377   10.8407 ^ opt_clkw_s1_0/OUT1 (INVR05)
+             0.4378    0.0024   10.8431 ^ opt_clkw_s2_0/IN1 (INVR05)
+   0.2416    0.4446    0.7307   11.5738 v opt_clkw_s2_0/OUT1 (INVR05)
+             0.4446    0.0040   11.5778 v clkbuf_4_1_0_wclk/IN1 (INVR05)
+   0.1514    0.3466    0.4995   12.0773 ^ clkbuf_4_1_0_wclk/OUT1 (INVR05)
+             0.3466    0.0014   12.0787 ^ wptr_full_inst/_234_/C (DFCL11)
+                      -0.2000   11.8787   clock uncertainty
+                       0.0000   11.8787   clock reconvergence pessimism
+                      -0.3500   11.5287   library setup time
+                                11.5287   data required time
+-------------------------------------------------------------------------------
+                                11.5287   data required time
+                               -11.5271   data arrival time
+-------------------------------------------------------------------------------
+                                 0.0016   slack (MET)
+
+
+Startpoint: sync_r2w_inst/_16_ (rising edge-triggered flip-flop clocked by WCLK)
+Endpoint: wptr_full_inst/_240_ (rising edge-triggered flip-flop clocked by WCLK)
+Path Group: WCLK
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+                       0.0000    0.0000   clock WCLK (rise edge)
+                       0.0000    0.0000   clock source latency
+   0.1431    0.0000    0.0000    0.0000 ^ wclk (in)
+             0.0048    0.0039    0.0039 ^ clkbuf_0_wclk/IN1 (INVR05)
+   0.0995    0.1944    0.2988    0.3026 v clkbuf_0_wclk/OUT1 (INVR05)
+             0.1944    0.0003    0.3029 v opt_clkw_s1_0/IN1 (INVR05)
+   0.2300    0.4378    0.5377    0.8407 ^ opt_clkw_s1_0/OUT1 (INVR05)
+             0.4378    0.0024    0.8431 ^ opt_clkw_s2_0/IN1 (INVR05)
+   0.2416    0.4446    0.7307    1.5738 v opt_clkw_s2_0/OUT1 (INVR05)
+             0.4446    0.0033    1.5771 v clkbuf_dup_wclk_2/IN1 (INVR05)
+   0.1877    0.3935    0.5622    2.1393 ^ clkbuf_dup_wclk_2/OUT1 (INVR05)
+             0.3935    0.0038    2.1431 ^ sync_r2w_inst/_16_/C (DFCL11)
+   0.0657    0.4033    3.7353    5.8784 ^ sync_r2w_inst/_16_/Q (DFCL11)
+             0.4033    0.0007    5.8791 ^ wptr_full_inst/_161_/IN2 (XOR200)
+   0.0356    0.5242    2.2050    8.0841 v wptr_full_inst/_161_/OUT1 (XOR200)
+             0.5242    0.0001    8.0842 v wptr_full_inst/_162_/IN2 (NOR201)
+   0.0307    0.3221    0.4339    8.5181 ^ wptr_full_inst/_162_/OUT1 (NOR201)
+             0.3221    0.0000    8.5181 ^ wptr_full_inst/_163_/IN5 (NND500)
+   0.0509    0.6927    0.8487    9.3668 v wptr_full_inst/_163_/OUT1 (NND500)
+             0.6927    0.0000    9.3668 v wptr_full_inst/_172_/IN2 (OAI400)
+   0.0530    0.7616    0.9240   10.2908 ^ wptr_full_inst/_172_/OUT1 (OAI400)
+             0.7616    0.0002   10.2910 ^ opt_drv_60_s1_0/IN1 (INVR05)
+   0.1690    0.4099    0.7009   10.9919 v opt_drv_60_s1_0/OUT1 (INVR05)
+             0.4099    0.0013   10.9932 v opt_drv_60_s2_1/IN1 (INVR05)
+   0.1777    0.3735    0.5318   11.5250 ^ opt_drv_60_s2_1/OUT1 (INVR05)
+             0.3735    0.0015   11.5264 ^ wptr_full_inst/_240_/D (DFCL11)
+                                11.5264   data arrival time
+
+                      10.0000   10.0000   clock WCLK (rise edge)
+                       0.0000   10.0000   clock source latency
+   0.1431    0.0000    0.0000   10.0000 ^ wclk (in)
+             0.0048    0.0039   10.0039 ^ clkbuf_0_wclk/IN1 (INVR05)
+   0.0995    0.1944    0.2988   10.3026 v clkbuf_0_wclk/OUT1 (INVR05)
+             0.1944    0.0003   10.3029 v opt_clkw_s1_0/IN1 (INVR05)
+   0.2300    0.4378    0.5377   10.8407 ^ opt_clkw_s1_0/OUT1 (INVR05)
+             0.4378    0.0024   10.8431 ^ opt_clkw_s2_0/IN1 (INVR05)
+   0.2416    0.4446    0.7307   11.5738 v opt_clkw_s2_0/OUT1 (INVR05)
+             0.4446    0.0040   11.5778 v clkbuf_4_1_0_wclk/IN1 (INVR05)
+   0.1514    0.3466    0.4995   12.0773 ^ clkbuf_4_1_0_wclk/OUT1 (INVR05)
+             0.3466    0.0010   12.0783 ^ wptr_full_inst/_240_/C (DFCL11)
+                      -0.2000   11.8783   clock uncertainty
+                       0.0000   11.8783   clock reconvergence pessimism
+                      -0.3500   11.5283   library setup time
+                                11.5283   data required time
+-------------------------------------------------------------------------------
+                                11.5283   data required time
+                               -11.5264   data arrival time
+-------------------------------------------------------------------------------
+                                 0.0019   slack (MET)
+
+
+Startpoint: sync_r2w_inst/_16_ (rising edge-triggered flip-flop clocked by WCLK)
+Endpoint: wptr_full_inst/_246_ (rising edge-triggered flip-flop clocked by WCLK)
+Path Group: WCLK
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+                       0.0000    0.0000   clock WCLK (rise edge)
+                       0.0000    0.0000   clock source latency
+   0.1431    0.0000    0.0000    0.0000 ^ wclk (in)
+             0.0048    0.0039    0.0039 ^ clkbuf_0_wclk/IN1 (INVR05)
+   0.0995    0.1944    0.2988    0.3026 v clkbuf_0_wclk/OUT1 (INVR05)
+             0.1944    0.0003    0.3029 v opt_clkw_s1_0/IN1 (INVR05)
+   0.2300    0.4378    0.5377    0.8407 ^ opt_clkw_s1_0/OUT1 (INVR05)
+             0.4378    0.0024    0.8431 ^ opt_clkw_s2_0/IN1 (INVR05)
+   0.2416    0.4446    0.7307    1.5738 v opt_clkw_s2_0/OUT1 (INVR05)
+             0.4446    0.0033    1.5771 v clkbuf_dup_wclk_2/IN1 (INVR05)
+   0.1877    0.3935    0.5622    2.1393 ^ clkbuf_dup_wclk_2/OUT1 (INVR05)
+             0.3935    0.0038    2.1431 ^ sync_r2w_inst/_16_/C (DFCL11)
+   0.0657    0.4033    3.7353    5.8784 ^ sync_r2w_inst/_16_/Q (DFCL11)
+             0.4033    0.0007    5.8791 ^ wptr_full_inst/_161_/IN2 (XOR200)
+   0.0356    0.5242    2.2050    8.0841 v wptr_full_inst/_161_/OUT1 (XOR200)
+             0.5242    0.0001    8.0842 v wptr_full_inst/_162_/IN2 (NOR201)
+   0.0307    0.3221    0.4339    8.5181 ^ wptr_full_inst/_162_/OUT1 (NOR201)
+             0.3221    0.0000    8.5181 ^ wptr_full_inst/_163_/IN5 (NND500)
+   0.0509    0.6927    0.8487    9.3668 v wptr_full_inst/_163_/OUT1 (NND500)
+             0.6927    0.0000    9.3668 v wptr_full_inst/_172_/IN2 (OAI400)
+   0.0530    0.7616    0.9240   10.2908 ^ wptr_full_inst/_172_/OUT1 (OAI400)
+             0.7616    0.0002   10.2910 ^ opt_drv_60_s1_0/IN1 (INVR05)
+   0.1690    0.4099    0.7009   10.9919 v opt_drv_60_s1_0/OUT1 (INVR05)
+             0.4099    0.0013   10.9932 v opt_drv_60_s2_1/IN1 (INVR05)
+   0.1777    0.3735    0.5318   11.5250 ^ opt_drv_60_s2_1/OUT1 (INVR05)
+             0.3735    0.0007   11.5257 ^ wptr_full_inst/_246_/D (DFCL11)
+                                11.5257   data arrival time
+
+                      10.0000   10.0000   clock WCLK (rise edge)
+                       0.0000   10.0000   clock source latency
+   0.1431    0.0000    0.0000   10.0000 ^ wclk (in)
+             0.0048    0.0039   10.0039 ^ clkbuf_0_wclk/IN1 (INVR05)
+   0.0995    0.1944    0.2988   10.3026 v clkbuf_0_wclk/OUT1 (INVR05)
+             0.1944    0.0003   10.3029 v opt_clkw_s1_0/IN1 (INVR05)
+   0.2300    0.4378    0.5377   10.8407 ^ opt_clkw_s1_0/OUT1 (INVR05)
+             0.4378    0.0024   10.8431 ^ opt_clkw_s2_0/IN1 (INVR05)
+   0.2416    0.4446    0.7307   11.5738 v opt_clkw_s2_0/OUT1 (INVR05)
+             0.4446    0.0040   11.5778 v clkbuf_4_1_0_wclk/IN1 (INVR05)
+   0.1514    0.3466    0.4995   12.0773 ^ clkbuf_4_1_0_wclk/OUT1 (INVR05)
+             0.3466    0.0005   12.0778 ^ wptr_full_inst/_246_/C (DFCL11)
+                      -0.2000   11.8778   clock uncertainty
+                       0.0000   11.8778   clock reconvergence pessimism
+                      -0.3500   11.5278   library setup time
+                                11.5278   data required time
+-------------------------------------------------------------------------------
+                                11.5278   data required time
+                               -11.5257   data arrival time
+-------------------------------------------------------------------------------
+                                 0.0021   slack (MET)
+
+
+Startpoint: sync_r2w_inst/_16_ (rising edge-triggered flip-flop clocked by WCLK)
+Endpoint: wptr_full_inst/_232_ (rising edge-triggered flip-flop clocked by WCLK)
+Path Group: WCLK
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+                       0.0000    0.0000   clock WCLK (rise edge)
+                       0.0000    0.0000   clock source latency
+   0.1431    0.0000    0.0000    0.0000 ^ wclk (in)
+             0.0048    0.0039    0.0039 ^ clkbuf_0_wclk/IN1 (INVR05)
+   0.0995    0.1944    0.2988    0.3026 v clkbuf_0_wclk/OUT1 (INVR05)
+             0.1944    0.0003    0.3029 v opt_clkw_s1_0/IN1 (INVR05)
+   0.2300    0.4378    0.5377    0.8407 ^ opt_clkw_s1_0/OUT1 (INVR05)
+             0.4378    0.0024    0.8431 ^ opt_clkw_s2_0/IN1 (INVR05)
+   0.2416    0.4446    0.7307    1.5738 v opt_clkw_s2_0/OUT1 (INVR05)
+             0.4446    0.0033    1.5771 v clkbuf_dup_wclk_2/IN1 (INVR05)
+   0.1877    0.3935    0.5622    2.1393 ^ clkbuf_dup_wclk_2/OUT1 (INVR05)
+             0.3935    0.0038    2.1431 ^ sync_r2w_inst/_16_/C (DFCL11)
+   0.0657    0.4033    3.7353    5.8784 ^ sync_r2w_inst/_16_/Q (DFCL11)
+             0.4033    0.0007    5.8791 ^ wptr_full_inst/_161_/IN2 (XOR200)
+   0.0356    0.5242    2.2050    8.0841 v wptr_full_inst/_161_/OUT1 (XOR200)
+             0.5242    0.0001    8.0842 v wptr_full_inst/_162_/IN2 (NOR201)
+   0.0307    0.3221    0.4339    8.5181 ^ wptr_full_inst/_162_/OUT1 (NOR201)
+             0.3221    0.0000    8.5181 ^ wptr_full_inst/_163_/IN5 (NND500)
+   0.0509    0.6927    0.8487    9.3668 v wptr_full_inst/_163_/OUT1 (NND500)
+             0.6927    0.0000    9.3668 v wptr_full_inst/_172_/IN2 (OAI400)
+   0.0530    0.7616    0.9240   10.2908 ^ wptr_full_inst/_172_/OUT1 (OAI400)
+             0.7616    0.0002   10.2910 ^ opt_drv_60_s1_0/IN1 (INVR05)
+   0.1690    0.4099    0.7009   10.9919 v opt_drv_60_s1_0/OUT1 (INVR05)
+             0.4099    0.0015   10.9934 v opt_drv_60_s2_2/IN1 (INVR05)
+   0.2087    0.4182    0.5837   11.5771 ^ opt_drv_60_s2_2/OUT1 (INVR05)
+             0.4182    0.0005   11.5776 ^ wptr_full_inst/_232_/D (DFCL11)
+                                11.5776   data arrival time
+
+                      10.0000   10.0000   clock WCLK (rise edge)
+                       0.0000   10.0000   clock source latency
+   0.1431    0.0000    0.0000   10.0000 ^ wclk (in)
+             0.0048    0.0039   10.0039 ^ clkbuf_0_wclk/IN1 (INVR05)
+   0.0995    0.1944    0.2988   10.3026 v clkbuf_0_wclk/OUT1 (INVR05)
+             0.1944    0.0003   10.3029 v opt_clkw_s1_0/IN1 (INVR05)
+   0.2300    0.4378    0.5377   10.8407 ^ opt_clkw_s1_0/OUT1 (INVR05)
+             0.4378    0.0018   10.8425 ^ opt_clkw_s2_2/IN1 (INVR05)
+   0.2748    0.4970    0.7961   11.6386 v opt_clkw_s2_2/OUT1 (INVR05)
+             0.4970    0.0015   11.6401 v clkbuf_4_3_0_wclk/IN1 (INVR05)
+   0.1484    0.3551    0.5130   12.1531 ^ clkbuf_4_3_0_wclk/OUT1 (INVR05)
+             0.3551    0.0009   12.1540 ^ wptr_full_inst/_232_/C (DFCL11)
+                      -0.2000   11.9540   clock uncertainty
+                       0.0000   11.9540   clock reconvergence pessimism
+                      -0.3587   11.5953   library setup time
+                                11.5953   data required time
+-------------------------------------------------------------------------------
+                                11.5953   data required time
+                               -11.5776   data arrival time
+-------------------------------------------------------------------------------
+                                 0.0177   slack (MET)
+
+
+Startpoint: sync_r2w_inst/_16_ (rising edge-triggered flip-flop clocked by WCLK)
+Endpoint: wptr_full_inst/_239_ (rising edge-triggered flip-flop clocked by WCLK)
+Path Group: WCLK
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+                       0.0000    0.0000   clock WCLK (rise edge)
+                       0.0000    0.0000   clock source latency
+   0.1431    0.0000    0.0000    0.0000 ^ wclk (in)
+             0.0048    0.0039    0.0039 ^ clkbuf_0_wclk/IN1 (INVR05)
+   0.0995    0.1944    0.2988    0.3026 v clkbuf_0_wclk/OUT1 (INVR05)
+             0.1944    0.0003    0.3029 v opt_clkw_s1_0/IN1 (INVR05)
+   0.2300    0.4378    0.5377    0.8407 ^ opt_clkw_s1_0/OUT1 (INVR05)
+             0.4378    0.0024    0.8431 ^ opt_clkw_s2_0/IN1 (INVR05)
+   0.2416    0.4446    0.7307    1.5738 v opt_clkw_s2_0/OUT1 (INVR05)
+             0.4446    0.0033    1.5771 v clkbuf_dup_wclk_2/IN1 (INVR05)
+   0.1877    0.3935    0.5622    2.1393 ^ clkbuf_dup_wclk_2/OUT1 (INVR05)
+             0.3935    0.0038    2.1431 ^ sync_r2w_inst/_16_/C (DFCL11)
+   0.0657    0.4033    3.7353    5.8784 ^ sync_r2w_inst/_16_/Q (DFCL11)
+             0.4033    0.0007    5.8791 ^ wptr_full_inst/_161_/IN2 (XOR200)
+   0.0356    0.5242    2.2050    8.0841 v wptr_full_inst/_161_/OUT1 (XOR200)
+             0.5242    0.0001    8.0842 v wptr_full_inst/_162_/IN2 (NOR201)
+   0.0307    0.3221    0.4339    8.5181 ^ wptr_full_inst/_162_/OUT1 (NOR201)
+             0.3221    0.0000    8.5181 ^ wptr_full_inst/_163_/IN5 (NND500)
+   0.0509    0.6927    0.8487    9.3668 v wptr_full_inst/_163_/OUT1 (NND500)
+             0.6927    0.0000    9.3668 v wptr_full_inst/_172_/IN2 (OAI400)
+   0.0530    0.7616    0.9240   10.2908 ^ wptr_full_inst/_172_/OUT1 (OAI400)
+             0.7616    0.0002   10.2910 ^ opt_drv_60_s1_0/IN1 (INVR05)
+   0.1690    0.4099    0.7009   10.9919 v opt_drv_60_s1_0/OUT1 (INVR05)
+             0.4099    0.0015   10.9934 v opt_drv_60_s2_2/IN1 (INVR05)
+   0.2087    0.4182    0.5837   11.5771 ^ opt_drv_60_s2_2/OUT1 (INVR05)
+             0.4182    0.0024   11.5795 ^ wptr_full_inst/_239_/D (DFCL11)
+                                11.5795   data arrival time
+
+                      10.0000   10.0000   clock WCLK (rise edge)
+                       0.0000   10.0000   clock source latency
+   0.1431    0.0000    0.0000   10.0000 ^ wclk (in)
+             0.0048    0.0039   10.0039 ^ clkbuf_0_wclk/IN1 (INVR05)
+   0.0995    0.1944    0.2988   10.3026 v clkbuf_0_wclk/OUT1 (INVR05)
+             0.1944    0.0003   10.3029 v opt_clkw_s1_0/IN1 (INVR05)
+   0.2300    0.4378    0.5377   10.8407 ^ opt_clkw_s1_0/OUT1 (INVR05)
+             0.4378    0.0020   10.8427 ^ opt_clkw_s2_1/IN1 (INVR05)
+   0.2762    0.4995    0.7994   11.6420 v opt_clkw_s2_1/OUT1 (INVR05)
+             0.4996    0.0039   11.6459 v clkbuf_4_4_0_wclk/IN1 (INVR05)
+   0.1481    0.3554    0.5131   12.1590 ^ clkbuf_4_4_0_wclk/OUT1 (INVR05)
+             0.3554    0.0006   12.1596 ^ wptr_full_inst/_239_/C (DFCL11)
+                      -0.2000   11.9596   clock uncertainty
+                       0.0000   11.9596   clock reconvergence pessimism
+                      -0.3586   11.6010   library setup time
+                                11.6010   data required time
+-------------------------------------------------------------------------------
+                                11.6010   data required time
+                               -11.5795   data arrival time
+-------------------------------------------------------------------------------
+                                 0.0215   slack (MET)
+
+
+Startpoint: sync_r2w_inst/_16_ (rising edge-triggered flip-flop clocked by WCLK)
+Endpoint: wptr_full_inst/_238_ (rising edge-triggered flip-flop clocked by WCLK)
+Path Group: WCLK
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+                       0.0000    0.0000   clock WCLK (rise edge)
+                       0.0000    0.0000   clock source latency
+   0.1431    0.0000    0.0000    0.0000 ^ wclk (in)
+             0.0048    0.0039    0.0039 ^ clkbuf_0_wclk/IN1 (INVR05)
+   0.0995    0.1944    0.2988    0.3026 v clkbuf_0_wclk/OUT1 (INVR05)
+             0.1944    0.0003    0.3029 v opt_clkw_s1_0/IN1 (INVR05)
+   0.2300    0.4378    0.5377    0.8407 ^ opt_clkw_s1_0/OUT1 (INVR05)
+             0.4378    0.0024    0.8431 ^ opt_clkw_s2_0/IN1 (INVR05)
+   0.2416    0.4446    0.7307    1.5738 v opt_clkw_s2_0/OUT1 (INVR05)
+             0.4446    0.0033    1.5771 v clkbuf_dup_wclk_2/IN1 (INVR05)
+   0.1877    0.3935    0.5622    2.1393 ^ clkbuf_dup_wclk_2/OUT1 (INVR05)
+             0.3935    0.0038    2.1431 ^ sync_r2w_inst/_16_/C (DFCL11)
+   0.0657    0.4033    3.7353    5.8784 ^ sync_r2w_inst/_16_/Q (DFCL11)
+             0.4033    0.0007    5.8791 ^ wptr_full_inst/_161_/IN2 (XOR200)
+   0.0356    0.5242    2.2050    8.0841 v wptr_full_inst/_161_/OUT1 (XOR200)
+             0.5242    0.0001    8.0842 v wptr_full_inst/_162_/IN2 (NOR201)
+   0.0307    0.3221    0.4339    8.5181 ^ wptr_full_inst/_162_/OUT1 (NOR201)
+             0.3221    0.0000    8.5181 ^ wptr_full_inst/_163_/IN5 (NND500)
+   0.0509    0.6927    0.8487    9.3668 v wptr_full_inst/_163_/OUT1 (NND500)
+             0.6927    0.0000    9.3668 v wptr_full_inst/_172_/IN2 (OAI400)
+   0.0530    0.7616    0.9240   10.2908 ^ wptr_full_inst/_172_/OUT1 (OAI400)
+             0.7616    0.0002   10.2910 ^ opt_drv_60_s1_0/IN1 (INVR05)
+   0.1690    0.4099    0.7009   10.9919 v opt_drv_60_s1_0/OUT1 (INVR05)
+             0.4099    0.0015   10.9934 v opt_drv_60_s2_2/IN1 (INVR05)
+   0.2087    0.4182    0.5837   11.5771 ^ opt_drv_60_s2_2/OUT1 (INVR05)
+             0.4182    0.0028   11.5799 ^ wptr_full_inst/_238_/D (DFCL11)
+                                11.5799   data arrival time
+
+                      10.0000   10.0000   clock WCLK (rise edge)
+                       0.0000   10.0000   clock source latency
+   0.1431    0.0000    0.0000   10.0000 ^ wclk (in)
+             0.0048    0.0039   10.0039 ^ clkbuf_0_wclk/IN1 (INVR05)
+   0.0995    0.1944    0.2988   10.3026 v clkbuf_0_wclk/OUT1 (INVR05)
+             0.1944    0.0003   10.3029 v opt_clkw_s1_0/IN1 (INVR05)
+   0.2300    0.4378    0.5377   10.8407 ^ opt_clkw_s1_0/OUT1 (INVR05)
+             0.4378    0.0020   10.8427 ^ opt_clkw_s2_1/IN1 (INVR05)
+   0.2762    0.4995    0.7994   11.6420 v opt_clkw_s2_1/OUT1 (INVR05)
+             0.4996    0.0039   11.6459 v clkbuf_4_4_0_wclk/IN1 (INVR05)
+   0.1481    0.3554    0.5131   12.1590 ^ clkbuf_4_4_0_wclk/OUT1 (INVR05)
+             0.3554    0.0011   12.1601 ^ wptr_full_inst/_238_/C (DFCL11)
+                      -0.2000   11.9601   clock uncertainty
+                       0.0000   11.9601   clock reconvergence pessimism
+                      -0.3586   11.6015   library setup time
+                                11.6015   data required time
+-------------------------------------------------------------------------------
+                                11.6015   data required time
+                               -11.5799   data arrival time
+-------------------------------------------------------------------------------
+                                 0.0215   slack (MET)
+
+
+Startpoint: sync_r2w_inst/_16_ (rising edge-triggered flip-flop clocked by WCLK)
+Endpoint: wptr_full_inst/_233_ (rising edge-triggered flip-flop clocked by WCLK)
+Path Group: WCLK
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+                       0.0000    0.0000   clock WCLK (rise edge)
+                       0.0000    0.0000   clock source latency
+   0.1431    0.0000    0.0000    0.0000 ^ wclk (in)
+             0.0048    0.0039    0.0039 ^ clkbuf_0_wclk/IN1 (INVR05)
+   0.0995    0.1944    0.2988    0.3026 v clkbuf_0_wclk/OUT1 (INVR05)
+             0.1944    0.0003    0.3029 v opt_clkw_s1_0/IN1 (INVR05)
+   0.2300    0.4378    0.5377    0.8407 ^ opt_clkw_s1_0/OUT1 (INVR05)
+             0.4378    0.0024    0.8431 ^ opt_clkw_s2_0/IN1 (INVR05)
+   0.2416    0.4446    0.7307    1.5738 v opt_clkw_s2_0/OUT1 (INVR05)
+             0.4446    0.0033    1.5771 v clkbuf_dup_wclk_2/IN1 (INVR05)
+   0.1877    0.3935    0.5622    2.1393 ^ clkbuf_dup_wclk_2/OUT1 (INVR05)
+             0.3935    0.0038    2.1431 ^ sync_r2w_inst/_16_/C (DFCL11)
+   0.0657    0.4033    3.7353    5.8784 ^ sync_r2w_inst/_16_/Q (DFCL11)
+             0.4033    0.0007    5.8791 ^ wptr_full_inst/_161_/IN2 (XOR200)
+   0.0356    0.5242    2.2050    8.0841 v wptr_full_inst/_161_/OUT1 (XOR200)
+             0.5242    0.0001    8.0842 v wptr_full_inst/_162_/IN2 (NOR201)
+   0.0307    0.3221    0.4339    8.5181 ^ wptr_full_inst/_162_/OUT1 (NOR201)
+             0.3221    0.0000    8.5181 ^ wptr_full_inst/_163_/IN5 (NND500)
+   0.0509    0.6927    0.8487    9.3668 v wptr_full_inst/_163_/OUT1 (NND500)
+             0.6927    0.0000    9.3668 v wptr_full_inst/_172_/IN2 (OAI400)
+   0.0530    0.7616    0.9240   10.2908 ^ wptr_full_inst/_172_/OUT1 (OAI400)
+             0.7616    0.0002   10.2910 ^ opt_drv_60_s1_0/IN1 (INVR05)
+   0.1690    0.4099    0.7009   10.9919 v opt_drv_60_s1_0/OUT1 (INVR05)
+             0.4099    0.0012   10.9931 v opt_drv_60_s2_0/IN1 (INVR05)
+   0.1780    0.3739    0.5320   11.5251 ^ opt_drv_60_s2_0/OUT1 (INVR05)
+             0.3739    0.0016   11.5267 ^ wptr_full_inst/_233_/D (DFCL11)
+                                11.5267   data arrival time
+
+                      10.0000   10.0000   clock WCLK (rise edge)
+                       0.0000   10.0000   clock source latency
+   0.1431    0.0000    0.0000   10.0000 ^ wclk (in)
+             0.0048    0.0039   10.0039 ^ clkbuf_0_wclk/IN1 (INVR05)
+   0.0995    0.1944    0.2988   10.3026 v clkbuf_0_wclk/OUT1 (INVR05)
+             0.1944    0.0003   10.3029 v opt_clkw_s1_0/IN1 (INVR05)
+   0.2300    0.4378    0.5377   10.8407 ^ opt_clkw_s1_0/OUT1 (INVR05)
+             0.4378    0.0024   10.8431 ^ opt_clkw_s2_0/IN1 (INVR05)
+   0.2416    0.4446    0.7307   11.5738 v opt_clkw_s2_0/OUT1 (INVR05)
+             0.4446    0.0050   11.5788 v clkbuf_dup_wclk_1/IN1 (INVR05)
+   0.1646    0.3637    0.5232   12.1020 ^ clkbuf_dup_wclk_1/OUT1 (INVR05)
+             0.3637    0.0009   12.1028 ^ wptr_full_inst/_233_/C (DFCL11)
+                      -0.2000   11.9028   clock uncertainty
+                       0.0000   11.9028   clock reconvergence pessimism
+                      -0.3449   11.5579   library setup time
+                                11.5579   data required time
+-------------------------------------------------------------------------------
+                                11.5579   data required time
+                               -11.5267   data arrival time
+-------------------------------------------------------------------------------
+                                 0.0313   slack (MET)
+
+
+Startpoint: sync_r2w_inst/_16_ (rising edge-triggered flip-flop clocked by WCLK)
+Endpoint: wptr_full_inst/_235_ (rising edge-triggered flip-flop clocked by WCLK)
+Path Group: WCLK
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+                       0.0000    0.0000   clock WCLK (rise edge)
+                       0.0000    0.0000   clock source latency
+   0.1431    0.0000    0.0000    0.0000 ^ wclk (in)
+             0.0048    0.0039    0.0039 ^ clkbuf_0_wclk/IN1 (INVR05)
+   0.0995    0.1944    0.2988    0.3026 v clkbuf_0_wclk/OUT1 (INVR05)
+             0.1944    0.0003    0.3029 v opt_clkw_s1_0/IN1 (INVR05)
+   0.2300    0.4378    0.5377    0.8407 ^ opt_clkw_s1_0/OUT1 (INVR05)
+             0.4378    0.0024    0.8431 ^ opt_clkw_s2_0/IN1 (INVR05)
+   0.2416    0.4446    0.7307    1.5738 v opt_clkw_s2_0/OUT1 (INVR05)
+             0.4446    0.0033    1.5771 v clkbuf_dup_wclk_2/IN1 (INVR05)
+   0.1877    0.3935    0.5622    2.1393 ^ clkbuf_dup_wclk_2/OUT1 (INVR05)
+             0.3935    0.0038    2.1431 ^ sync_r2w_inst/_16_/C (DFCL11)
+   0.0657    0.4033    3.7353    5.8784 ^ sync_r2w_inst/_16_/Q (DFCL11)
+             0.4033    0.0007    5.8791 ^ wptr_full_inst/_161_/IN2 (XOR200)
+   0.0356    0.5242    2.2050    8.0841 v wptr_full_inst/_161_/OUT1 (XOR200)
+             0.5242    0.0001    8.0842 v wptr_full_inst/_162_/IN2 (NOR201)
+   0.0307    0.3221    0.4339    8.5181 ^ wptr_full_inst/_162_/OUT1 (NOR201)
+             0.3221    0.0000    8.5181 ^ wptr_full_inst/_163_/IN5 (NND500)
+   0.0509    0.6927    0.8487    9.3668 v wptr_full_inst/_163_/OUT1 (NND500)
+             0.6927    0.0001    9.3669 v wptr_full_inst/_172__par/IN2 (OAI400)
+   0.0475    0.7299    0.8880   10.2549 ^ wptr_full_inst/_172__par/OUT1 (OAI400)
+             0.7299    0.0000   10.2549 ^ opt_drv_61_s1_0/IN1 (INVR05)
+   0.1785    0.4140    0.7117   10.9667 v opt_drv_61_s1_0/OUT1 (INVR05)
+             0.4140    0.0026   10.9693 v opt_drv_61_s2_0/IN1 (INVR05)
+   0.2048    0.4126    0.5789   11.5482 ^ opt_drv_61_s2_0/OUT1 (INVR05)
+             0.4126    0.0006   11.5488 ^ wptr_full_inst/_235_/D (DFCL11)
+                                11.5488   data arrival time
+
+                      10.0000   10.0000   clock WCLK (rise edge)
+                       0.0000   10.0000   clock source latency
+   0.1431    0.0000    0.0000   10.0000 ^ wclk (in)
+             0.0048    0.0039   10.0039 ^ clkbuf_0_wclk/IN1 (INVR05)
+   0.0995    0.1944    0.2988   10.3026 v clkbuf_0_wclk/OUT1 (INVR05)
+             0.1944    0.0003   10.3029 v opt_clkw_s1_0/IN1 (INVR05)
+   0.2300    0.4378    0.5377   10.8407 ^ opt_clkw_s1_0/OUT1 (INVR05)
+             0.4378    0.0018   10.8425 ^ opt_clkw_s2_2/IN1 (INVR05)
+   0.2748    0.4970    0.7961   11.6386 v opt_clkw_s2_2/OUT1 (INVR05)
+             0.4970    0.0015   11.6401 v clkbuf_4_3_0_wclk/IN1 (INVR05)
+   0.1484    0.3551    0.5130   12.1531 ^ clkbuf_4_3_0_wclk/OUT1 (INVR05)
+             0.3551    0.0009   12.1540 ^ wptr_full_inst/_235_/C (DFCL11)
+                      -0.2000   11.9540   clock uncertainty
+                       0.0000   11.9540   clock reconvergence pessimism
+                      -0.3573   11.5967   library setup time
+                                11.5967   data required time
+-------------------------------------------------------------------------------
+                                11.5967   data required time
+                               -11.5488   data arrival time
+-------------------------------------------------------------------------------
+                                 0.0480   slack (MET)
+
+
+Startpoint: sync_r2w_inst/_16_ (rising edge-triggered flip-flop clocked by WCLK)
+Endpoint: wptr_full_inst/_245_ (rising edge-triggered flip-flop clocked by WCLK)
+Path Group: WCLK
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+                       0.0000    0.0000   clock WCLK (rise edge)
+                       0.0000    0.0000   clock source latency
+   0.1431    0.0000    0.0000    0.0000 ^ wclk (in)
+             0.0048    0.0039    0.0039 ^ clkbuf_0_wclk/IN1 (INVR05)
+   0.0995    0.1944    0.2988    0.3026 v clkbuf_0_wclk/OUT1 (INVR05)
+             0.1944    0.0003    0.3029 v opt_clkw_s1_0/IN1 (INVR05)
+   0.2300    0.4378    0.5377    0.8407 ^ opt_clkw_s1_0/OUT1 (INVR05)
+             0.4378    0.0024    0.8431 ^ opt_clkw_s2_0/IN1 (INVR05)
+   0.2416    0.4446    0.7307    1.5738 v opt_clkw_s2_0/OUT1 (INVR05)
+             0.4446    0.0033    1.5771 v clkbuf_dup_wclk_2/IN1 (INVR05)
+   0.1877    0.3935    0.5622    2.1393 ^ clkbuf_dup_wclk_2/OUT1 (INVR05)
+             0.3935    0.0038    2.1431 ^ sync_r2w_inst/_16_/C (DFCL11)
+   0.0657    0.4033    3.7353    5.8784 ^ sync_r2w_inst/_16_/Q (DFCL11)
+             0.4033    0.0007    5.8791 ^ wptr_full_inst/_161_/IN2 (XOR200)
+   0.0356    0.5242    2.2050    8.0841 v wptr_full_inst/_161_/OUT1 (XOR200)
+             0.5242    0.0001    8.0842 v wptr_full_inst/_162_/IN2 (NOR201)
+   0.0307    0.3221    0.4339    8.5181 ^ wptr_full_inst/_162_/OUT1 (NOR201)
+             0.3221    0.0000    8.5181 ^ wptr_full_inst/_163_/IN5 (NND500)
+   0.0509    0.6927    0.8487    9.3668 v wptr_full_inst/_163_/OUT1 (NND500)
+             0.6927    0.0001    9.3669 v wptr_full_inst/_172__par/IN2 (OAI400)
+   0.0475    0.7299    0.8880   10.2549 ^ wptr_full_inst/_172__par/OUT1 (OAI400)
+             0.7299    0.0000   10.2549 ^ opt_drv_61_s1_0/IN1 (INVR05)
+   0.1785    0.4140    0.7117   10.9667 v opt_drv_61_s1_0/OUT1 (INVR05)
+             0.4140    0.0026   10.9693 v opt_drv_61_s2_0/IN1 (INVR05)
+   0.2048    0.4126    0.5789   11.5482 ^ opt_drv_61_s2_0/OUT1 (INVR05)
+             0.4126    0.0020   11.5502 ^ wptr_full_inst/_245_/D (DFCL11)
+                                11.5502   data arrival time
+
+                      10.0000   10.0000   clock WCLK (rise edge)
+                       0.0000   10.0000   clock source latency
+   0.1431    0.0000    0.0000   10.0000 ^ wclk (in)
+             0.0048    0.0039   10.0039 ^ clkbuf_0_wclk/IN1 (INVR05)
+   0.0995    0.1944    0.2988   10.3026 v clkbuf_0_wclk/OUT1 (INVR05)
+             0.1944    0.0003   10.3029 v opt_clkw_s1_0/IN1 (INVR05)
+   0.2300    0.4378    0.5377   10.8407 ^ opt_clkw_s1_0/OUT1 (INVR05)
+             0.4378    0.0020   10.8427 ^ opt_clkw_s2_1/IN1 (INVR05)
+   0.2762    0.4995    0.7994   11.6420 v opt_clkw_s2_1/OUT1 (INVR05)
+             0.4996    0.0039   11.6459 v clkbuf_4_4_0_wclk/IN1 (INVR05)
+   0.1481    0.3554    0.5131   12.1590 ^ clkbuf_4_4_0_wclk/OUT1 (INVR05)
+             0.3554    0.0002   12.1592 ^ wptr_full_inst/_245_/C (DFCL11)
+                      -0.2000   11.9592   clock uncertainty
+                       0.0000   11.9592   clock reconvergence pessimism
+                      -0.3572   11.6020   library setup time
+                                11.6020   data required time
+-------------------------------------------------------------------------------
+                                11.6020   data required time
+                               -11.5502   data arrival time
+-------------------------------------------------------------------------------
+                                 0.0518   slack (MET)
+
+
+Startpoint: sync_r2w_inst/_16_ (rising edge-triggered flip-flop clocked by WCLK)
+Endpoint: wptr_full_inst/_236_ (rising edge-triggered flip-flop clocked by WCLK)
+Path Group: WCLK
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+                       0.0000    0.0000   clock WCLK (rise edge)
+                       0.0000    0.0000   clock source latency
+   0.1431    0.0000    0.0000    0.0000 ^ wclk (in)
+             0.0048    0.0039    0.0039 ^ clkbuf_0_wclk/IN1 (INVR05)
+   0.0995    0.1944    0.2988    0.3026 v clkbuf_0_wclk/OUT1 (INVR05)
+             0.1944    0.0003    0.3029 v opt_clkw_s1_0/IN1 (INVR05)
+   0.2300    0.4378    0.5377    0.8407 ^ opt_clkw_s1_0/OUT1 (INVR05)
+             0.4378    0.0024    0.8431 ^ opt_clkw_s2_0/IN1 (INVR05)
+   0.2416    0.4446    0.7307    1.5738 v opt_clkw_s2_0/OUT1 (INVR05)
+             0.4446    0.0033    1.5771 v clkbuf_dup_wclk_2/IN1 (INVR05)
+   0.1877    0.3935    0.5622    2.1393 ^ clkbuf_dup_wclk_2/OUT1 (INVR05)
+             0.3935    0.0038    2.1431 ^ sync_r2w_inst/_16_/C (DFCL11)
+   0.0657    0.4033    3.7353    5.8784 ^ sync_r2w_inst/_16_/Q (DFCL11)
+             0.4033    0.0007    5.8791 ^ wptr_full_inst/_161_/IN2 (XOR200)
+   0.0356    0.5242    2.2050    8.0841 v wptr_full_inst/_161_/OUT1 (XOR200)
+             0.5242    0.0001    8.0842 v wptr_full_inst/_162_/IN2 (NOR201)
+   0.0307    0.3221    0.4339    8.5181 ^ wptr_full_inst/_162_/OUT1 (NOR201)
+             0.3221    0.0000    8.5181 ^ wptr_full_inst/_163_/IN5 (NND500)
+   0.0509    0.6927    0.8487    9.3668 v wptr_full_inst/_163_/OUT1 (NND500)
+             0.6927    0.0001    9.3669 v wptr_full_inst/_172__par/IN2 (OAI400)
+   0.0475    0.7299    0.8880   10.2549 ^ wptr_full_inst/_172__par/OUT1 (OAI400)
+             0.7299    0.0000   10.2549 ^ opt_drv_61_s1_0/IN1 (INVR05)
+   0.1785    0.4140    0.7117   10.9667 v opt_drv_61_s1_0/OUT1 (INVR05)
+             0.4140    0.0026   10.9693 v opt_drv_61_s2_0/IN1 (INVR05)
+   0.2048    0.4126    0.5789   11.5482 ^ opt_drv_61_s2_0/OUT1 (INVR05)
+             0.4126    0.0025   11.5506 ^ wptr_full_inst/_236_/D (DFCL11)
+                                11.5506   data arrival time
+
+                      10.0000   10.0000   clock WCLK (rise edge)
+                       0.0000   10.0000   clock source latency
+   0.1431    0.0000    0.0000   10.0000 ^ wclk (in)
+             0.0048    0.0039   10.0039 ^ clkbuf_0_wclk/IN1 (INVR05)
+   0.0995    0.1944    0.2988   10.3026 v clkbuf_0_wclk/OUT1 (INVR05)
+             0.1944    0.0003   10.3029 v opt_clkw_s1_0/IN1 (INVR05)
+   0.2300    0.4378    0.5377   10.8407 ^ opt_clkw_s1_0/OUT1 (INVR05)
+             0.4378    0.0020   10.8427 ^ opt_clkw_s2_1/IN1 (INVR05)
+   0.2762    0.4995    0.7994   11.6420 v opt_clkw_s2_1/OUT1 (INVR05)
+             0.4996    0.0039   11.6459 v clkbuf_4_4_0_wclk/IN1 (INVR05)
+   0.1481    0.3554    0.5131   12.1590 ^ clkbuf_4_4_0_wclk/OUT1 (INVR05)
+             0.3554    0.0011   12.1601 ^ wptr_full_inst/_236_/C (DFCL11)
+                      -0.2000   11.9601   clock uncertainty
+                       0.0000   11.9601   clock reconvergence pessimism
+                      -0.3572   11.6029   library setup time
+                                11.6029   data required time
+-------------------------------------------------------------------------------
+                                11.6029   data required time
+                               -11.5506   data arrival time
+-------------------------------------------------------------------------------
+                                 0.0523   slack (MET)
+
+
